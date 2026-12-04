@@ -30,7 +30,7 @@ agent-timer
 
 Start an agent in a named tmux session, e.g. `tmux new -s e2ee`, then launch Codex or Claude inside it. From another terminal on the same machine, run `agent-timer`. Select a detected agent pane, enter the send time, enter the message (empty means `continue`), and confirm. Use `/multi` followed by lines of text and `/end` for multiline prompts.
 
-Example times: `10:06 PM`, `22:06`, `tomorrow 8 AM`, `in 30 minutes`, `45m`, `2026-12-03 14:30`. Times use the host's local timezone. A past time without an explicit date prompts before moving to tomorrow.
+Example times: `10:06 PM`, `22:06`, `tomorrow 8 AM`, `in 30 minutes`, `45m`, `2026-12-03 14:30`. Times use the host's timezone, or the calling shell's `TZ` override if set. `at` schedules to the minute. Relative delays round up to the next whole minute when necessary, so `1m` means one to just under two minutes. Nonexistent and ambiguous daylight-saving times are rejected. A past time without an explicit date prompts before moving to tomorrow.
 
 | Command | Purpose |
 | --- | --- |
@@ -42,7 +42,28 @@ Example times: `10:06 PM`, `22:06`, `tomorrow 8 AM`, `in 30 minutes`, `45m`, `20
 | `agent-timer --max-late 60` | Allow execution up to 60 minutes late |
 | `agent-timer --max-late 0` | Disable lateness limit (default 15 minutes) |
 
-The machine must be awake and the original tmux server, pane, and foreground agent must still exist. SSH may disconnect. The script verifies process identity before delivery and before Enter; it cannot prove that the agent is idle or that the prompt was accepted. Keep the input field empty. Jobs are one-time and do not retry automatically. State and message logs are private local files under `${XDG_STATE_HOME:-$HOME/.local/state}/agent-timer/`; do not commit or share them.
+The machine must be awake and the original tmux server, pane, and foreground agent must still exist. SSH may disconnect. The script rechecks the original process identities before paste and before Enter. It aborts for a dead pane, a pane in tmux copy mode or another tmux mode, or a pane with input disabled. Keep the agent at an empty input prompt. Agent Timer cannot detect an application menu, existing draft, or usage limit.
+
+Agent Timer uses a named tmux buffer and requests bracketed paste. It waits two seconds, rechecks the target, and sends one Enter. Multiline messages depend on the application handling bracketed paste. A job aborts if another Agent Timer job in the same state directory is already delivering to that pane. Jobs run once without automatic retries.
+
+## Troubleshooting
+
+Run `agent-timer check` to inspect scheduler prerequisites, `agent-timer list` and `atq` for queued jobs, and `agent-timer history` for the execution record. On systemd hosts, `journalctl -u atd --since '30 minutes ago'` can confirm when atd opened the job session. Private metadata and logs live under `${XDG_STATE_HOME:-$HOME/.local/state}/agent-timer/`. Keep that directory outside Git.
+
+| Record | Meaning |
+| --- | --- |
+| `SCHEDULED` | `at` returned a job ID. |
+| `SCHEDULER_STARTED` | The scheduler shell opened the log and reached the launch command. |
+| `DELIVERY_STARTED` | The Agent Timer process started. |
+| `TARGET_VERIFICATION_FAILED` | The identity or pane input check failed. The record identifies which stage stopped. |
+| `INJECTION_FAILED` | Loading or pasting the tmux buffer failed. |
+| `MESSAGE_INJECTED` | tmux accepted the paste request. |
+| `SUBMISSION_ATTEMPTED` | Agent Timer issued one Enter. |
+| `SUBMISSION_FAILED` | tmux reported an error sending Enter. |
+| `SUBMISSION_UNVERIFIED` | tmux accepted Enter. Inspect the agent pane or its session log for confirmation. |
+| `ABORTED` or `EXECUTION_FAILED` | The run stopped on a safety check or an execution error. See the reason in the same log. |
+
+Codex and Claude Code do not share a version-independent prompt acknowledgement that Agent Timer can query. A successful tmux command can coexist with a usage limit, menu, or unsubmitted draft. Check the receiving pane and its agent records before rescheduling. If the log ends after `MESSAGE_INJECTED`, check for a draft before typing anything. Older logs may use `SUBMITTED` for tmux acknowledgement only. An older `not enough values to unpack` error can indicate tmux changed the pane format under the scheduler's locale. Update the installed executable, then inspect the pane before scheduling again.
 
 ## Update
 
@@ -65,7 +86,11 @@ agent-timer/
 ├── agent-timer.py
 ├── install.sh
 ├── README.md
+├── QUALIFICATION.md
+├── tests/
 └── .gitignore
 ```
 
 The installer and CLI are independent of agent-specific repositories. No credentials or scheduled job state belong in Git.
+
+Run the unit suite with `python3 -m unittest discover -s tests -v`. On a Linux host with working tmux and atd, opt into the live regression suite with `AGENT_TIMER_AT_TEST=1 python3 -m unittest discover -s tests -v`. Set `AGENT_TIMER_TEST_BIN` to the installed executable's absolute path to qualify that copy. The live suite uses a disposable tmux server and temporary state.
