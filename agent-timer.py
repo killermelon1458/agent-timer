@@ -3,7 +3,9 @@
 Linux, Python 3.8+, tmux, at, procps, systemd (for automatic dependency setup).
 """
 import argparse
+from contextlib import contextmanager
 import datetime as dt
+import fcntl
 import json
 import math
 import os
@@ -16,7 +18,7 @@ import sys
 import time
 import uuid
 
-STATE = Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local/state') / 'agent-timer'
+STATE = (Path(os.environ.get('XDG_STATE_HOME') or Path.home() / '.local/state') / 'agent-timer').resolve()
 SCRIPT = Path(__file__).resolve()
 AGENTS = {'codex': 'Codex', 'claude': 'Claude', 'claude-code': 'Claude'}
 
@@ -27,7 +29,7 @@ class TimerError(Exception):
 
 def run(args, *, check=True, input=None, env=None, cwd=None):
     try:
-        p = sp.run([str(a) for a in args], input=input, text=True,
+        p = sp.run([str(a) for a in args], input=input, encoding='utf-8',
                    stdout=sp.PIPE, stderr=sp.PIPE, env=env, cwd=cwd)
     except OSError as e:
         raise TimerError(str(e)) from e
@@ -226,17 +228,24 @@ def find_agents(root, rows):
     return sorted(found, reverse=True)
 
 
-FORMAT = '#{session_name}\t#{window_index}\t#{pane_index}\t#{pane_id}\t#{pane_pid}\t#{pid}\t#{socket_path}'
+FORMAT = ('#{session_name}\t#{window_index}\t#{pane_index}\t#{pane_id}\t#{pane_pid}\t#{pid}\t'
+          '#{pane_dead}\t#{pane_in_mode}\t#{pane_input_off}\t#{socket_path}')
 
 
 def tmux_cmd(socket=None):
-    return ['tmux'] + (['-S', socket] if socket else [])
+    # Without -u, a C-locale tmux client turns tab delimiters into underscores.
+    return ['tmux', '-u'] + (['-S', socket] if socket else [])
 
 
 def parse_pane(line):
-    session, window, index, pane, pid, server, socket = line.split('\t', 6)
-    return dict(target=f'{session}:{window}.{index}', pane=pane, pane_pid=int(pid),
-                server_pid=int(server), socket=socket)
+    try:
+        session, window, index, pane, pid, server, dead, mode, input_off, socket = line.split('\t', 9)
+        if any(flag not in ('0', '1') for flag in (dead, mode, input_off)):
+            raise ValueError('invalid pane flags')
+        return dict(target=f'{session}:{window}.{index}', pane=pane, pane_pid=int(pid),
+                    server_pid=int(server), socket=socket, accepts_input=(dead == mode == input_off == '0'))
+    except ValueError as e:
+        raise TimerError('Could not parse tmux pane identity and input state.') from e
 
 
 def pane_list():
@@ -247,6 +256,8 @@ def pane_list():
     panes = []
     for line in p.stdout.splitlines():
         pane = parse_pane(line)
+        if not pane.pop('accepts_input'):
+            continue
         matches = find_agents(pane['pane_pid'], rows)
         if not matches:
             continue
@@ -276,6 +287,8 @@ def verify_target(job):
             raise TimerError('Original tmux pane identity changed.')
     if start_ticks(job['pane_pid']) != job['pane_ticks']:
         raise TimerError('Original pane process exited or changed.')
+    if not pane['accepts_input']:
+        raise TimerError('Original pane is dead, in a tmux mode, or has input disabled.')
     matches = find_agents(job['pane_pid'], process_snapshot())
     if not any(pid == job['agent_pid'] and name == job['agent'] and ticks == job['agent_ticks']
                for _, pid, name, ticks in matches):
@@ -364,10 +377,19 @@ def schedule(max_late):
     job = dict(selected, token=token, epoch=epoch, max_late=max_late, message=message,
                created=time.time(), job_id=None)
     save(path, job)
-    command = 'exec ' + shlex.join([sys.executable, str(SCRIPT), '_deliver', str(path)])
-    command += ' >> ' + shlex.quote(str(log)) + ' 2>&1\n'
+    command = (
+        'umask 077\n'
+        'exec >> ' + shlex.quote(str(log)) + ' 2>&1\n'
+        'printf "%s SCHEDULER_STARTED\\n" "$(date -Is)"\n'
+        'exec ' + shlex.join([sys.executable, str(SCRIPT), '_deliver', str(path)]) + '\n'
+    )
     timestamp = dt.datetime.fromtimestamp(epoch).strftime('%Y%m%d%H%M')
-    result = run(['at', '-t', timestamp], check=False, input=command, env={**os.environ, 'LC_ALL': 'C'}, cwd=Path.home())
+    # at saves its environment in the job. Pass only what scheduling and delivery need.
+    env = {'HOME': str(Path.home()), 'LC_ALL': 'C',
+           'PATH': os.pathsep.join(os.path.abspath(part) for part in os.get_exec_path())}
+    if 'TZ' in os.environ:
+        env['TZ'] = os.environ['TZ']
+    result = run(['at', '-t', timestamp], check=False, input=command, env=env, cwd=Path.home())
     combined = result.stdout + '\n' + result.stderr
     match = re.search(r'\bjob\s+(\d+)\s+at\b', combined)
     if result.returncode or not match:
@@ -387,8 +409,17 @@ def log_status(text):
     print(dt.datetime.now().astimezone().isoformat(timespec='seconds') + ' ' + text, flush=True)
 
 
+@contextmanager
+def log_failure(status, step):
+    try:
+        yield
+    except TimerError as e:
+        log_status(f'{status}: {step}: {e}')
+        raise
+
+
 def deliver(path):
-    log_status('START')
+    log_status('DELIVERY_STARTED')
     job = load(path)
     if job.get('cancelled'):
         raise TimerError('Job was cancelled.')
@@ -397,25 +428,45 @@ def deliver(path):
         raise TimerError('Refusing to execute before scheduled time.')
     if job['max_late'] and now > job['epoch'] + job['max_late'] * 60:
         raise TimerError('Job exceeded its maximum lateness.')
-    verify_target(job)
-    log_status(f'Verified {job["target"]} {job["agent"]} PID {job["agent_pid"]}')
+    lock_path = path.parent / f'pane-{int(job["server_pid"])}-{int(job["pane"][1:])}.lock'
+    # Keep the inode so concurrent jobs always lock the same file.
+    with lock_path.open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as e:
+            raise TimerError('Another Agent Timer job is delivering to this pane.') from e
+        deliver_to_pane(job)
+
+
+def deliver_to_pane(job):
+    with log_failure('TARGET_VERIFICATION_FAILED', 'initial check'):
+        verify_target(job)
+    log_status(f'TARGET_VERIFIED: {job["target"]} {job["agent"]} PID {job["agent_pid"]}')
     base = tmux_cmd(job['socket'])
     # Pass the message over stdin, never through the shell or tmux command parser.
     buffer = 'agent-timer-' + job['token']
-    run(base + ['load-buffer', '-b', buffer, '-'], input=job['message'])
+    with log_failure('INJECTION_FAILED', 'load tmux buffer'):
+        run(base + ['load-buffer', '-b', buffer, '-'], input=job['message'])
     try:
-        verify_target(job)
-        run(base + ['paste-buffer', '-d', '-p', '-r', '-b', buffer, '-t', job['pane']])
+        with log_failure('TARGET_VERIFICATION_FAILED', 'before paste'):
+            verify_target(job)
+        with log_failure('INJECTION_FAILED', 'paste tmux buffer'):
+            run(base + ['paste-buffer', '-p', '-r', '-b', buffer, '-t', job['pane']])
+        log_status('MESSAGE_INJECTED: tmux accepted the paste request.')
     finally:
-        run(base + ['delete-buffer', '-b', buffer], check=False)
+        cleanup = run(base + ['delete-buffer', '-b', buffer], check=False)
+        if cleanup.returncode:
+            log_status('BUFFER_CLEANUP_FAILED: ' + cleanup.stderr.strip())
     time.sleep(2)
-    verify_target(job)
-    run(base + ['send-keys', '-t', job['pane'], 'Enter'])
-    log_status('SUBMITTED: tmux accepted the message and Enter; agent response not verified.')
+    with log_failure('TARGET_VERIFICATION_FAILED', 'before Enter'):
+        verify_target(job)
+    log_status('SUBMISSION_ATTEMPTED: sending one Enter.')
+    with log_failure('SUBMISSION_FAILED', 'send Enter'):
+        run(base + ['send-keys', '-t', job['pane'], 'Enter'])
+    log_status('SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.')
 
 
 def records():
-    state_init()
     found = []
     for path in STATE.glob('*.json'):
         try:
@@ -441,6 +492,7 @@ def list_jobs():
 
 
 def cancel(job_id):
+    state_init()
     if job_id not in queue():
         raise TimerError('Job is not in the at queue.')
     for path, job in records():
@@ -463,6 +515,8 @@ def history():
         print('No agent-timer history.')
     for path, job in found:
         print(f'\nJob {job.get("job_id") or "unconfirmed"} | {stamp(job["epoch"])} | {job["target"]} ({job["agent"]})')
+        if job.get('job_id'):
+            print(f'SCHEDULED: at accepted job {job["job_id"]}.')
         log = path.with_suffix('.log')
         if log.exists():
             print(log.read_text(errors='replace').rstrip())
@@ -499,9 +553,10 @@ def main():
             history()
         elif args.command == '_deliver':
             deliver(Path(args.argument))
-    except (TimerError, OSError, ValueError, KeyboardInterrupt, EOFError) as e:
+    except (TimerError, OSError, ValueError, KeyError, TypeError, KeyboardInterrupt, EOFError) as e:
         if args.command == '_deliver':
-            log_status('ABORTED: ' + str(e))
+            status = 'ABORTED' if isinstance(e, (TimerError, KeyboardInterrupt)) else 'EXECUTION_FAILED'
+            log_status(f'{status}: {e}')
         else:
             print('\n[ERROR] ' + (str(e) or 'Cancelled.'), file=sys.stderr)
         return 1
