@@ -1,0 +1,391 @@
+# Pane excerpts (distinct states, timers normalized). Sampled every 250 ms.
+
+######## case L3 10:05:59-10:06:03
+## 10:05:59.067
+  Running worker script for AQ-L3 · 20s
+  ⎿  $ python3 worker.py AQ-L3 75 (21s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✶ Forming… (23s · ↓ 164 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:05:59.320
+● Running worker script for AQ-L3 · 20s
+  ⎿  $ python3 worker.py AQ-L3 75 (21s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✻ Forming… (23s · ↓ 164 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:05:59.826
+  Running worker script for AQ-L3 · 21s
+  ⎿  $ python3 worker.py AQ-L3 75 (22s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✽ Forming… (24s · ↓ 164 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:00.332
+● Running worker script for AQ-L3 · 21s
+  ⎿  $ python3 worker.py AQ-L3 75 (22s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✢ Forming… (24s · ↓ 164 tokens)
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:06:01.091
+  Running worker script for AQ-L3 · 22s
+  ⎿  $ python3 worker.py AQ-L3 75 (23s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✶ Forming… (25s · ↓ 164 tokens)
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:06:01.597
+● Running worker script for AQ-L3 · 23s
+  ⎿  $ python3 worker.py AQ-L3 75 (23s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✽ Forming… (25s · ↓ 164 tokens)
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:06:02.356
+     (ctrl+b ctrl+b (twice) to run in background)
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  ⎿  Queued · ctrl+x ctrl+s to send now
+✢ Forming… (26s · ↓ 164 tokens)
+❯ Press up to edit queued messages
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+
+######## case L3 10:06:52-10:06:54
+## 10:06:52.200
+     (ctrl+b ctrl+b (twice) to run in background)
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  ⎿  Queued · ctrl+x ctrl+s to send now
+* Forming… (1m 17s · ↓ 164 tokens)
+❯ Press up to edit queued messages
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:52.959
+  WORK COMPLETE
+  Ran 1 shell command
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+* Forming… (1m 17s · ↓ 164 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:53.719
+  Ran 1 shell command
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  Running 1 shell command…
+✽ Forming… (1m 18s · ↓ 164 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:53.972
+  Ran 1 shell command
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+● Running 1 shell command…
+✶ Forming… (1m 18s · ↓ 164 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:54.224
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+● Creating empty marker file
+  ⎿  $ touch marker-AQ-L3-FU2.txt
+* Forming… (1m 19s · ↓ 214 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:54.477
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  Creating empty marker file
+  ⎿  $ touch marker-AQ-L3-FU2.txt
+· Forming… (1m 19s · ↓ 234 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:06:54.983
+❯ AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in the current directory, then reply with exactly AQ-L3-FU DONE.
+  Creating empty marker file
+  ⎿  $ touch marker-AQ-L3-FU2.txt
+* Forming… (1m 19s · ↓ 247 tokens · thinking)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+
+######## case L7 10:20:00-10:20:03
+## 10:20:00.233
+     (ctrl+b ctrl+b (twice) to run in background)
+❯ AQ-L7-FU1: create an empty file named marker-AQ-L7-FU1.txt in the current directory, then reply with exactly AQ-L7-FU1 DONE.
+  ⎿  Queued · ctrl+x ctrl+s to send now
+✢ Beaming… (1m 24s · ↓ 117 tokens)
+❯ AQ-L7-FU2: create an empty file named marker-AQ-L7-FU2.txt in the current directory, then reply with exactly AQ-L7-FU2 DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:20:02.257
+❯ AQ-L7-FU1: create an empty file named marker-AQ-L7-FU1.txt in the current directory, then reply with exactly AQ-L7-FU1 DONE.
+❯ AQ-L7-FU2: create an empty file named marker-AQ-L7-FU2.txt in the current directory, then reply with exactly AQ-L7-FU2 DONE.
+  ⎿  Queued · ctrl+x ctrl+s to send now
+✢ Beaming… (1m 27s · ↓ 117 tokens)
+❯ Press up to edit queued messages
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+
+######## case L8 10:27:00-10:27:03
+## 10:27:00.184
+  ⎿  $ python3 worker.py AQ-L8 28 (27s)
+     (ctrl+b ctrl+b (twice) to run in background)
+✢ Frosting… (29s · ↓ 117 tokens)
+❯ AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in the current directory, then reply with exactly AQ-L8-FU DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:27:00.436
+● Running worker script for AQ-L8
+  ⎿  $ python3 worker.py AQ-L8 28
+· Frosting… (29s · ↓ 117 tokens)
+❯ AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in the current directory, then reply with exactly AQ-L8-FU DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:27:00.942
+  Ran 1 shell command
+● AQ-L8 WORK COMPLETE
+✻ Churned for 30s · done 10:27 AM
+❯ AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in the current directory, then reply with exactly AQ-L8-FU DONE.
+  ⏵⏵ accept edits on (shift+tab to cycle)
+## 10:27:02.207
+✻ Churned for 30s · done 10:27 AM
+❯ AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in the current directory, then reply with exactly AQ-L8-FU DONE.
+✢ Discombobulating…
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:27:02.966
+❯ AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in the current directory, then reply with exactly AQ-L8-FU DONE.
+● Running 1 shell command…
+✢ Discombobulating…
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:27:03.219
+❯ AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in the current directory, then reply with exactly AQ-L8-FU DONE.
+  Running 1 shell command…
+✻ Discombobulating…
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:27:03.471
+  Creating empty marker file
+  ⎿  $ touch marker-AQ-L8-FU.txt
+✽ Discombobulating… (1s · ↓ 25 tokens)
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle) · esc to interrupt
+## 10:27:03.977
+  Ran 1 shell command
+● AQ-L8-FU DONE
+✻ Sautéed for 1s · done 10:27 AM
+❯
+  ⏵⏵ accept edits on (shift+tab to cycle)
+
+######## case C2 11:13:01.9-11:13:05
+## 11:13:02.167
+  “Will the other cow answer Sunday?”
+  “They’ve been together twelve years. She’ll answer if she can hear her.”
+  “Can you make Sunday call?”
+  Abel thought about it. “Take her bucket away.”
+  They led Sunday to the top of the landing. Abel carried the bucket just out of reach. The cow followed him as far as the first step, leaned forward, and compl
+› AQ-C2-FU: create an empty file named marker-AQ-C2-FU.txt in the current directory, then reply with exactly AQ-C2-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:13:02.420
+  “Can you make Sunday call?”
+  Abel thought about it. “Take her bucket away.”
+› AQ-C2-FU: create an empty file named marker-AQ-C2-FU.txt in the current directory, then reply with exactly AQ-C2-FU DONE.
+  They led Sunday to the top of the landing. Abel carried the bucket just out of reach. The cow followed him as far as the first step, leaned forward, and compl
+  could hear water
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:13:04.950
+  “Can you make Sunday call?”
+  Abel thought about it. “Take her bucket away.”
+› AQ-C2-FU: create an empty file named marker-AQ-C2-FU.txt in the current directory, then reply with exactly AQ-C2-FU DONE.
+  They led Sunday to the top of the landing. Abel carried the bucket just out of reach. The cow followed him as far as the first step, leaned forward, and compl
+  could hear waterI’ll create the empty marker file in the current directory.
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:13:05.456
+  “Can you make Sunday call?”
+  Abel thought about it. “Take her bucket away.”
+› AQ-C2-FU: create an empty file named marker-AQ-C2-FU.txt in the current directory, then reply with exactly AQ-C2-FU DONE.
+• I’ll create the empty marker file in the current directory.
+• Working (19s • esc to interrupt)
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · ? for shortcuts
+
+######## case C2b 11:16:01-11:16:04
+## 11:16:01.116
+  the coldest days he let her hold it between her hands after he’d drunk his tea.
+  The remaining bell sounded a little flat. Mara could have filed it carefully to bring its note closer to the other’s. She mounted the pair and listened as the
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:16:01.369
+  The remaining bell sounded a little flat. Mara could have filed it carefully to bring its note closer to the other’s. She mounted the pair and listened as the
+  high one, and she liked the way the
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:16:01.622
+  high one, and she liked the way the higher note seemed to come back out of it.
+  At eleven she
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:16:01.875
+  high one, and she liked the way the higher note seemed to come back out of it.
+  At eleven she carried the clock to the ferry house on her delivery cart. Ada opened
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:16:02.128
+  At eleven she carried the clock to the ferry house on her delivery cart. Ada opened the door in slippers, holding a half-peeled potato.
+  “It
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:16:02.381
+• Messages to be submitted after next tool call (press esc to interrupt and send immediately)
+  ↳ AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · ? for shortcuts
+## 11:16:02.635
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  “So
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:16:03.647
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  “SoI
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:16:03.900
+› AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt in the current directory, then reply with exactly AQ-C2b-FU DONE.
+  “SoI’ll create the empty marker file in the
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:16:04.153
+• I’ll create the empty marker file in the current directory.
+• Working (18s • esc to interrupt)
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · ? for shortcuts
+
+######## case C8 11:29:59-11:30:01
+## 11:29:59.217
+• Working (28s • esc to interrupt)
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · ? for shortcuts
+## 11:29:59.976
+• AQ-C8 WORK COMPLETE
+› Ask Codex to do anything
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:30:00.229
+▸ Worked for 29s • 11:30 AM
+• AQ-C8 WORK COMPLETE
+› AQ-C8-FU: create an empty file named marker-AQ-C8-FU.txt in the current directory, then reply with exactly AQ-C8-FU DONE.
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+
+######## case C2tab (manual evaluation: paste + Tab while streaming) selected frames
+## 11:17:25.017
+nch, a woman came down the east ramp with a girl in a school uniform. The girl walked straight past Ada to the wheelhouse and peered through the open door.
+  “You got it,” she said.
+  “The yellow chair?”
+  The girl nodded. “My grandma wants to come.”
+  Ada looked up the ramp. It
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:17:25.270
+he east ramp with a girl in a school uniform. The girl walked straight past Ada to the wheelhouse and peered through the open door.
+  “You got it,” she said.
+  “The yellow chair?”
+  The girl nodded. “My grandma wants to come.”
+  Ada looked up the ramp. It was steep at low water.
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:17:25.523
+iform. The girl walked straight past Ada to the wheelhouse and peered through the open door.
+  “You got it,” she said.
+  “The yellow chair?”
+  The girl nodded. “My grandma wants to come.”
+  Ada looked up the ramp. It was steep at low water. At the top, beside the ticket shed, an
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:17:25.776
+few times.”
+  After lunch, a woman came down the east ramp with a girl in a school uniform. The girl walked straight past Ada to the wheelhouse and peered through the open door.
+  “You got it,” she said.
+  “The yellow chair?”
+  The girl nodded. “My grandma wants to come.”
+  “She
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  tab to queue message · esc to interrupt
+## 11:17:27.041
+stay in the car,” Ada said.
+  “She wants to sit outside like she used to,” the girl’s mother said. “We brought a walker, but her knee gives out if she stands too long.”
+  Ada carried the chair up
+• Queued follow-up inputs
+  ↳ AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+    shift+← edit last queued message
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:17:27.294
+ sit outside like she used to,” the girl’s mother said. “We brought a walker, but her knee gives out if she stands too long.”
+  Ada carried the chair up the ramp. The old woman turned her head at
+• Queued follow-up inputs
+  ↳ AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+    shift+← edit last queued message
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:17:27.547
+aid. “We brought a walker, but her knee gives out if she stands too long.”
+  Ada carried the chair up the ramp. The old woman turned her head at the sound of the tennis ball scuffing the concrete
+• Queued follow-up inputs
+  ↳ AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+    shift+← edit last queued message
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:17:27.800
+knee gives out if she stands too long.”
+  Ada carried the chair up the ramp. The old woman turned her head at the sound of the tennis ball scuffing the concrete.
+  “I thought somebody might steal
+• Queued follow-up inputs
+  ↳ AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+    shift+← edit last queued message
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt
+## 11:17:38.936
+ went out in the shed. Then she picked up the chair and took it home. In the kitchen, she pulled out the chair she usually sat in and tried the y
+  tennis ball made it exactly level.
+  AQ-C2tab STORY COMPLETE
+  Worked for 28s • 11:17 AM
+› AQ-C2tab-FU: create an empty file named marker-AQ-C2tab-FU.txt in the current directory, then reply with exactly AQ-C2tab-FU DONE.
+• I’ll create the empty
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · $TEST/work-codex · Run AQ-C3 worker task
+  ← for agents · esc to interrupt

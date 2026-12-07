@@ -1,0 +1,169 @@
+# Agent Timer delivery logs for disposable jobs (isolated XDG_STATE_HOME). job target first-message-line
+
+== job 22 codex:0.0 Codex | AQ-C1-IDLE: create an empty file named marker-AQ-C1-IDLE.txt
+2026-12-07T10:00:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:00:00-06:00 DELIVERY_STARTED
+2026-12-07T10:00:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 2988367
+2026-12-07T10:00:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:00:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:00:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 23 claude:0.0 Claude | AQ-L1-IDLE: create an empty file named marker-AQ-L1-IDLE.txt
+2026-12-07T10:00:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:00:00-06:00 DELIVERY_STARTED
+2026-12-07T10:00:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:00:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:00:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:00:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 24 claude:0.0 Claude | AQ-L3-FU: create an empty file named marker-AQ-L3-FU.txt in 
+2026-12-07T10:03:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:03:00-06:00 DELIVERY_STARTED
+2026-12-07T10:03:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:03:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:03:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:03:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 25 claude:0.0 Claude | AQ-L3-FU: create an empty file named marker-AQ-L3-FU2.txt in
+2026-12-07T10:06:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:06:00-06:00 DELIVERY_STARTED
+2026-12-07T10:06:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:06:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:06:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:06:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 26 claude:0.0 Claude | AQ-L2-FU: create an empty file named marker-AQ-L2-FU.txt in 
+2026-12-07T10:09:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:09:00-06:00 DELIVERY_STARTED
+2026-12-07T10:09:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:09:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:09:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:09:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 27 claude:0.0 Claude | AQ-L4-FU: create an empty file named marker-AQ-L4-FU.txt in 
+2026-12-07T10:13:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:13:00-06:00 DELIVERY_STARTED
+2026-12-07T10:13:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:13:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:13:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:13:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 28 claude:0.0 Claude | AQ-L6-FU multiline follow-up, line 1 of 3.
+2026-12-07T10:16:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:16:00-06:00 DELIVERY_STARTED
+2026-12-07T10:16:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:16:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:16:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:16:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 29 claude:0.0 Claude | AQ-L7-FU1: create an empty file named marker-AQ-L7-FU1.txt i
+2026-12-07T10:19:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:19:00-06:00 DELIVERY_STARTED
+2026-12-07T10:19:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:19:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:19:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:19:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 30 claude:0.0 Claude | AQ-L7-FU2: create an empty file named marker-AQ-L7-FU2.txt i
+2026-12-07T10:20:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:20:00-06:00 DELIVERY_STARTED
+2026-12-07T10:20:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:20:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:20:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:20:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 31 claude:0.0 Claude | AQ-L3b-FU: create an empty file named marker-AQ-L3b-FU.txt i
+2026-12-07T10:24:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:24:00-06:00 DELIVERY_STARTED
+2026-12-07T10:24:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:24:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:24:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:24:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 32 claude:0.0 Claude | AQ-L8-FU: create an empty file named marker-AQ-L8-FU.txt in 
+2026-12-07T10:27:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:27:00-06:00 DELIVERY_STARTED
+2026-12-07T10:27:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:27:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:27:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:27:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 33 claude:0.0 Claude | AQ-L2b-FU: create an empty file named marker-AQ-L2b-FU.txt i
+2026-12-07T10:29:00-06:00 SCHEDULER_STARTED
+2026-12-07T10:29:00-06:00 DELIVERY_STARTED
+2026-12-07T10:29:00-06:00 TARGET_VERIFIED: claude:0.0 Claude PID 2986199
+2026-12-07T10:29:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T10:29:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T10:29:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 35 codex:0.0 Codex | AQ-C3-FU: create an empty file named marker-AQ-C3-FU.txt in 
+2026-12-07T11:09:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:09:00-06:00 DELIVERY_STARTED
+2026-12-07T11:09:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:09:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:09:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:09:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 36 codex:0.0 Codex | AQ-C2-FU: create an empty file named marker-AQ-C2-FU.txt in 
+2026-12-07T11:13:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:13:00-06:00 DELIVERY_STARTED
+2026-12-07T11:13:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:13:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:13:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:13:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 37 codex:0.0 Codex | AQ-C2b-FU: create an empty file named marker-AQ-C2b-FU.txt i
+2026-12-07T11:16:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:16:00-06:00 DELIVERY_STARTED
+2026-12-07T11:16:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:16:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:16:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:16:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 38 codex:0.0 Codex | AQ-C1b-IDLE: create an empty file named marker-AQ-C1b-IDLE.t
+2026-12-07T11:20:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:20:00-06:00 DELIVERY_STARTED
+2026-12-07T11:20:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:20:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:20:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:20:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 39 codex:0.0 Codex | AQ-C4-FU: create an empty file named marker-AQ-C4-FU.txt in 
+2026-12-07T11:22:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:22:00-06:00 DELIVERY_STARTED
+2026-12-07T11:22:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:22:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:22:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:22:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 40 codex:0.0 Codex | AQ-C6-FU multiline follow-up, line 1 of 3.
+2026-12-07T11:24:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:24:00-06:00 DELIVERY_STARTED
+2026-12-07T11:24:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:24:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:24:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:24:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 41 codex:0.0 Codex | AQ-C7-FU1: create an empty file named marker-AQ-C7-FU1.txt i
+2026-12-07T11:26:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:26:00-06:00 DELIVERY_STARTED
+2026-12-07T11:26:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:26:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:26:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:26:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 42 codex:0.0 Codex | AQ-C7-FU2: create an empty file named marker-AQ-C7-FU2.txt i
+2026-12-07T11:27:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:27:00-06:00 DELIVERY_STARTED
+2026-12-07T11:27:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:27:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:27:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:27:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+== job 43 codex:0.0 Codex | AQ-C8-FU: create an empty file named marker-AQ-C8-FU.txt in 
+2026-12-07T11:30:00-06:00 SCHEDULER_STARTED
+2026-12-07T11:30:00-06:00 DELIVERY_STARTED
+2026-12-07T11:30:00-06:00 TARGET_VERIFIED: codex:0.0 Codex PID 3473214
+2026-12-07T11:30:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-07T11:30:02-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-07T11:30:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.

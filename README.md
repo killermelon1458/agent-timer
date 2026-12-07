@@ -42,9 +42,17 @@ Example times: `10:06 PM`, `22:06`, `tomorrow 8 AM`, `in 30 minutes`, `45m`, `20
 | `agent-timer --max-late 60` | Allow execution up to 60 minutes late |
 | `agent-timer --max-late 0` | Disable lateness limit (default 15 minutes) |
 
-The machine must be awake and the original tmux server, pane, and foreground agent must still exist. SSH may disconnect. The script rechecks the original process identities before paste and before Enter. It aborts for a dead pane, a pane in tmux copy mode or another tmux mode, or a pane with input disabled. Keep the agent at an empty input prompt. Agent Timer cannot detect an application menu, existing draft, or usage limit.
+The machine must be awake and the original tmux server, pane, and foreground agent must still exist. SSH may disconnect. The script rechecks the original process identities before paste and before Enter. It aborts for a dead pane, a pane in tmux copy mode or another tmux mode, or a pane with input disabled. An empty input prompt is safest. See Busy agents below for delivery while an agent is working. Agent Timer cannot detect an application menu, existing draft, or usage limit.
 
 Agent Timer uses a named tmux buffer and requests bracketed paste. It waits two seconds, rechecks the target, and sends one Enter. Multiline messages depend on the application handling bracketed paste. A job aborts if another Agent Timer job in the same state directory is already delivering to that pane. Jobs run once without automatic retries.
+
+### Busy agents
+
+Agent Timer always sends one paste and one Enter. What that Enter does depends on the receiving agent's state. Tested with Claude Code 2.1.337 and Codex 0.174.0 (see `ACTIVE_AGENT_QUALIFICATION.md`):
+
+- **Claude Code** queues a message submitted while it is working. The message is delivered at the next tool boundary in the same turn, or as the next turn. Ongoing work was not interrupted.
+- **Codex** treats Enter while working as a steer. During shell or tool work, the message joins the running turn and the work continues. **While Codex is writing a reply, the steer interrupts it and the partial reply is discarded.** If losing an in-progress answer matters, schedule Codex follow-ups for when the agent should be idle.
+- If a Codex message hits a usage limit, Codex may open a model-switch menu. A later scheduled Enter would select the highlighted option. Check the pane after a limit before relying on a second job.
 
 ## Troubleshooting
 
@@ -87,6 +95,8 @@ agent-timer/
 ├── install.sh
 ├── README.md
 ├── QUALIFICATION.md
+├── ACTIVE_AGENT_QUALIFICATION.md
+├── evidence/
 ├── tests/
 └── .gitignore
 ```
