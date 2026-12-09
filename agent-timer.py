@@ -364,25 +364,86 @@ def verify_target(job):
 
 SGR = re.compile(r'\x1b\[([0-9;:]*)m')
 OTHER_ESCAPE = re.compile(r'\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@-Z\\-_])')
+MAX_INPUT_ROWS = 1000  # bounded in practice by the screen height
 
 
-def styled_chars(line):
-    """Yield (character, dim) pairs for one captured line, tracking only SGR dim."""
-    dim, pos = False, 0
-    # Drop every escape sequence except SGR, which carries the dim attribute.
-    line = OTHER_ESCAPE.sub(lambda m: m.group(0) if SGR.fullmatch(m.group(0)) else '', line)
-    for m in SGR.finditer(line):
-        for ch in line[pos:m.start()]:
-            yield ch, dim
-        codes = re.split('[;:]', m.group(1))
-        for c in codes:
-            if c in ('', '0', '22'):
-                dim = False
-            elif c == '2':
-                dim = True
-        pos = m.end()
-    for ch in line[pos:]:
-        yield ch, dim
+class Cell:
+    __slots__ = ('ch', 'dim', 'reverse', 'bg')
+
+    def __init__(self, ch, dim, reverse, bg):
+        self.ch, self.dim, self.reverse, self.bg = ch, dim, reverse, bg
+
+
+class Row:
+    """One captured screen row: its cells and the background in effect where it ends."""
+
+    def __init__(self, cells, end_bg):
+        self.cells, self.end_bg = cells, end_bg
+        self.text = ''.join(c.ch for c in cells)
+
+    def blank(self):
+        return not self.text.strip()
+
+
+def _apply_sgr(params, state):
+    """Update state (dim, reverse, bg) from one SGR parameter string.
+
+    Extended colour parameters (38/48/58;5;n and ;2;r;g;b, or their colon forms)
+    are consumed whole so that their numbers are never read as attributes.
+    """
+    if ':' in params and ';' not in params:
+        head = params.split(':')
+        if head[0] == '48':
+            state['bg'] = 'x' + ':'.join(head[1:])
+        return
+    codes = params.split(';') if params else ['0']
+    i = 0
+    while i < len(codes):
+        c = codes[i].split(':')[0]
+        if c in ('38', '48', '58') and ':' not in codes[i]:
+            kind = codes[i + 1] if i + 1 < len(codes) else ''
+            width = 3 if kind == '5' else 5 if kind == '2' else 2
+            if c == '48':
+                state['bg'] = 'x' + ';'.join(codes[i + 1:i + width])
+            i += width
+            continue
+        if c == '48':
+            state['bg'] = 'x' + codes[i]
+        elif c in ('', '0'):
+            state.update(dim=False, reverse=False, bg=None)
+        elif c == '2':
+            state['dim'] = True
+        elif c == '22':
+            state['dim'] = False
+        elif c == '7':
+            state['reverse'] = True
+        elif c == '27':
+            state['reverse'] = False
+        elif c == '49':
+            state['bg'] = None
+        elif c.isdigit() and (40 <= int(c) <= 47 or 100 <= int(c) <= 107):
+            state['bg'] = c
+        i += 1
+
+
+def parse_screen(screen):
+    """Parse tmux capture-pane -e output into Rows.
+
+    tmux emits only attribute changes, so attributes carry over from one row to
+    the next; the state is tracked across the whole capture.
+    """
+    state = {'dim': False, 'reverse': False, 'bg': None}
+    rows = []
+    for line in screen.split('\n'):
+        line = OTHER_ESCAPE.sub(lambda m: m.group(0) if SGR.fullmatch(m.group(0)) else '', line)
+        cells, pos = [], 0
+        for m in SGR.finditer(line):
+            cells.extend(Cell(ch, state['dim'], state['reverse'], state['bg']) for ch in line[pos:m.start()])
+            _apply_sgr(m.group(1), state)
+            pos = m.end()
+        cells.extend(Cell(ch, state['dim'], state['reverse'], state['bg']) for ch in line[pos:])
+        rows.append(Row(cells, state['bg']))
+    return rows
 
 
 def is_rule(plain):
@@ -390,39 +451,105 @@ def is_rule(plain):
     return len(s) >= 10 and s.startswith('─' * 10)
 
 
-def input_state(screen, agent):
-    """Classify the visible agent input box: 'empty', 'draft', or 'absent'.
+def _glyph_at(row, agent):
+    """Return the prompt glyph that starts row, or None.
 
-    Codex and Claude Code draw their input box as a prompt glyph between two
-    horizontal rules. Menus, approval and trust dialogs replace that box.
-    Placeholder text is drawn dim, typed or pasted text is not.
+    A highlighted (reverse-video) glyph is a selection cursor in a menu, not a prompt.
     """
-    lines = screen.split('\n')
-    plain = [''.join(ch for ch, _ in styled_chars(line)) for line in lines]
-    rules = [i for i, text in enumerate(plain) if is_rule(text)]
-    for lower in reversed(rules):
-        uppers = [i for i in rules if i < lower]
-        if not uppers:
-            continue
-        upper = uppers[-1]
-        body = list(range(upper + 1, lower))
-        if not body:
-            continue
-        first = plain[body[0]].lstrip(' ')
-        glyph = next((g for g in PROMPT_GLYPHS[agent] if first.startswith(g)), None)
-        if not glyph:
-            return 'absent'
-        chars = list(styled_chars(lines[body[0]]))
-        # Skip leading spaces and the glyph itself.
-        idx = 0
-        while idx < len(chars) and chars[idx][0] == ' ':
-            idx += 1
-        idx += len(glyph)
-        typed = [ch for ch, dim in chars[idx:] if not dim and not ch.isspace()]
-        for i in body[1:]:
-            typed.extend(ch for ch, dim in styled_chars(lines[i]) if not dim and not ch.isspace())
-        return 'draft' if typed else 'empty'
-    return 'absent'
+    stripped = row.text.lstrip(' ')
+    glyph = next((g for g in PROMPT_GLYPHS[agent] if stripped.startswith(g)), None)
+    if not glyph:
+        return None
+    start = len(row.text) - len(stripped)
+    if any(c.reverse for c in row.cells[start:start + len(glyph) + 1]):
+        return None
+    return glyph, start
+
+
+def _is_pad(row, bg):
+    """A blank row drawn entirely in background bg (the edge of a band-style input box)."""
+    return row.blank() and bg is not None and row.end_bg == bg and all(c.bg == bg for c in row.cells)
+
+
+def _box_at(rows, g, agent):
+    """Return (first_row, last_row, glyph, glyph_column) if an input box starts at row g."""
+    found = _glyph_at(rows[g], agent) if g > 0 else None
+    if not found:
+        return None
+    glyph, col = found
+    head = rows[g].cells[col:col + len(glyph) + 1]
+    bg = head[0].bg if all(c.bg == head[0].bg for c in head) else None
+    if is_rule(rows[g - 1].text):
+        frame = 'ruled'
+    elif _is_pad(rows[g - 1], bg):
+        frame = 'band'
+    else:
+        return None
+    # Input rows run from the glyph to the closing rule, or, for a band, to the
+    # end of the contiguous shaded rows, whose last row is blank. A band is not
+    # closed at its first blank row: blank lines in a draft are drawn the same way.
+    for end in range(g, min(len(rows), g + MAX_INPUT_ROWS + 2)):
+        row = rows[end]
+        if frame == 'band' and (row.end_bg != bg or any(c.bg != bg for c in row.cells)):
+            return (g, end - 2, glyph, col) if end - 1 > g and rows[end - 1].blank() else None
+        if end > g:
+            if frame == 'ruled' and is_rule(row.text):
+                return g, end - 1, glyph, col
+            if is_rule(row.text) or _glyph_at(row, agent):
+                return None
+        if any(c.reverse for c in row.cells):
+            return None
+    return None
+
+
+def find_input_box(rows, agent, cursor_row):
+    """Locate the input box containing cursor_row; return (first_row, last_row, glyph, glyph_column) or None.
+
+    The prompt glyph starts the first input row and continuation rows follow it.
+    Two framings are recognized:
+      * ruled: a horizontal rule directly above and below the input rows (Claude
+        Code, and Codex when the terminal does not report its background colour);
+      * band: the input rows share a non-default background, with a blank row of
+        that background directly above and as the last shaded row below (Codex when
+        the terminal reports its background colour; the shade is derived from it,
+        so any colour is accepted).
+    Neither depends on the pane size. The framing alone is not enough: Codex also
+    draws earlier user messages in its history as shaded bands, and its approval
+    and selection dialogs use the same shade. Only the box holding the cursor counts.
+    """
+    if not 0 <= cursor_row < len(rows):
+        return None
+    for g in range(cursor_row, max(-1, cursor_row - MAX_INPUT_ROWS), -1):
+        box = _box_at(rows, g, agent)
+        if box:
+            return box if box[1] >= cursor_row else None
+    return None
+
+
+def input_state(screen, agent, cursor):
+    """Classify the agent input box: 'empty', 'draft', or 'absent'.
+
+    screen is tmux capture-pane -e output and cursor is (x, y, visible) for the
+    same pane. The input box must contain the visible terminal cursor: Codex and
+    Claude Code hide it, or keep it elsewhere, while a menu, approval prompt,
+    trust dialog or overlay has the keyboard. Placeholder and suggestion text is
+    drawn dim; typed or pasted text is not.
+    """
+    _x, y, visible = cursor
+    if not visible:
+        return 'absent'
+    rows = parse_screen(screen)
+    box = find_input_box(rows, agent, y)
+    if not box:
+        return 'absent'
+    first, last, glyph, col = box
+    typed = [c for c in rows[first].cells[col + len(glyph):] if not c.dim and not c.ch.isspace()]
+    for i in range(first + 1, last + 1):
+        typed.extend(c for c in rows[i].cells if not c.dim and not c.ch.isspace())
+    return 'draft' if typed else 'empty'
+
+
+CURSOR_FORMAT = '#{cursor_x} #{cursor_y} #{cursor_flag} #{pane_in_mode}'
 
 
 def capture_screen(job):
@@ -432,8 +559,29 @@ def capture_screen(job):
     return p.stdout.rstrip('\n')
 
 
+def pane_cursor(job):
+    p = run(tmux_cmd(job['socket']) + ['display-message', '-p', '-t', job['pane'], CURSOR_FORMAT], check=False)
+    if p.returncode:
+        raise TimerError('Cannot read the pane cursor: ' + p.stderr.strip(), 'target')
+    return p.stdout.strip()
+
+
 def pane_input_state(job):
-    return input_state(capture_screen(job), job['agent'])
+    """Classify the pane's input box using its screen and terminal cursor.
+
+    The cursor is read before and after the capture; if it moved, or the pane
+    is in a tmux mode (copy mode would consume keys), the box is not trusted.
+    """
+    before = pane_cursor(job)
+    screen = capture_screen(job)
+    after = pane_cursor(job)
+    try:
+        x, y, flag, in_mode = (int(v) for v in after.split())
+    except ValueError:
+        return 'absent'
+    if before != after or in_mode:
+        return 'absent'
+    return input_state(screen, job['agent'], (x, y, bool(flag)))
 
 
 def state_init():

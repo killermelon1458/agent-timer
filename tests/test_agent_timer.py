@@ -148,14 +148,95 @@ def screen(*lines):
     return '\n'.join(lines)
 
 
+FIXTURES = Path(__file__).resolve().parent / 'fixtures' / 'screens'
+BAND = '\x1b[48;2;57;57;71m'
+
+
+def cursor_at_glyph(text, agent):
+    """A visible cursor just after the lowest prompt glyph, as Codex and Claude Code place it."""
+    rows = text.split('\n')
+    plain = [timer.OTHER_ESCAPE.sub('', timer.SGR.sub('', r)) for r in rows]
+    found = [i for i, r in enumerate(plain) if r.lstrip().startswith(timer.PROMPT_GLYPHS[agent])]
+    y = found[-1] if found else len(rows) - 1
+    return (2, y, True)
+
+
+def band_screen(*body, below='\x1b[49m  model · dir'):
+    """A Codex band-style composer: shaded pad rows around the input rows."""
+    return '\n'.join(('• done', '', BAND) + body + ('', below))
+
+
 class InputStateTests(unittest.TestCase):
-    def test_codex_and_claude_input_boxes(self):
+    def test_recorded_screens(self):
+        cases = json.loads((FIXTURES / 'cases.json').read_text(encoding='utf-8'))
+        self.assertGreaterEqual(len(cases), 20)
+        for name, case in cases.items():
+            text = (FIXTURES / (name + '.txt')).read_text(encoding='utf-8').rstrip('\n')
+            with self.subTest(name=name, note=case['note']):
+                self.assertEqual(timer.input_state(text, case['agent'], tuple(case['cursor'])), case['expected'])
+
+    def test_recorded_dialogs_are_refused_even_with_a_visible_cursor(self):
+        # Hiding the cursor is the main signal; the dialog rows themselves must not pass either.
+        cases = json.loads((FIXTURES / 'cases.json').read_text(encoding='utf-8'))
+        for name, rows in (('band-approval', range(25, 45)), ('band-model-menu', range(45)),
+                           ('claude-trust', range(45)), ('claude-model-menu', range(45)), ('prod-overlay', [25])):
+            case = cases[name]
+            text = (FIXTURES / (name + '.txt')).read_text(encoding='utf-8').rstrip('\n')
+            for y in rows:
+                with self.subTest(name=name, y=y):
+                    self.assertEqual(timer.input_state(text, case['agent'], (2, y, True)), 'absent')
+
+    def test_history_message_is_not_the_composer(self):
+        # Codex draws earlier user messages as shaded bands too; only the cursor's box counts.
+        text = band_screen('\x1b[1m›\x1b[0m' + BAND + ' earlier request', below='\x1b[49m• Working (5s)')
+        self.assertEqual(timer.input_state(text, 'Codex', (2, 3, True)), 'draft')
+        self.assertEqual(timer.input_state(text, 'Codex', (2, 5, True)), 'absent')
+        self.assertEqual(timer.input_state(text, 'Codex', (2, 3, False)), 'absent')
+
+    def test_band_variants(self):
+        glyph = '\x1b[1m›\x1b[0m'
+        cases = [
+            (band_screen(glyph + BAND + ' \x1b[2mAsk Codex to do anything\x1b[0m' + BAND), 'empty'),
+            # 256-colour and basic background colours, and a light theme shade.
+            (band_screen('\x1b[48;5;236m', '› \x1b[2mplaceholder'), 'empty'),
+            ('\n'.join(('x', '\x1b[47m', '› typed', '', '\x1b[0mfooter')), 'draft'),
+            ('\n'.join(('x', '\x1b[48:2::230:230:230m', '› ', '', '\x1b[0mfooter')), 'empty'),
+            # True-colour text: the "2" inside 38;2;r;g;b is not the dim attribute.
+            (band_screen(glyph + BAND + ' \x1b[38;2;200;200;200mtyped\x1b[39m'), 'draft'),
+            (band_screen(glyph + BAND + ' first', '  second'), 'draft'),
+            (band_screen(glyph + BAND + ' # Heading', '', '  - item'), 'draft'),
+        ]
+        for text, expected in cases:
+            rows = text.split('\n')
+            y = next(i for i, r in enumerate(rows) if '›' in r)
+            with self.subTest(text=text[-50:]):
+                self.assertEqual(timer.input_state(text, 'Codex', (2, y, True)), expected)
+
+    def test_band_rejections(self):
+        glyph = '\x1b[1m›\x1b[0m' + BAND
+        cases = [
+            # Clipped: the bottom edge of the box is outside the viewport.
+            ('\n'.join(('x', BAND, glyph + ' text')), 2),
+            # No shaded edge above the glyph.
+            ('\n'.join(('x', glyph + ' text', '', '\x1b[0mfooter')), 1),
+            # Shade changes inside the box (a highlighted selection row).
+            ('\n'.join(('x', BAND, glyph + ' a', '\x1b[48;2;99;168;248m  b' + BAND, '', '\x1b[0mf')), 2),
+            # Reverse-video glyph: a selected menu item.
+            ('\n'.join(('x', BAND, '\x1b[7m› 1. Yes\x1b[27m', '', '\x1b[0mf')), 2),
+            # Cursor visible but on the footer below the box.
+            (band_screen(glyph + ' text'), 5),
+        ]
+        for text, y in cases:
+            with self.subTest(text=text[-50:]):
+                self.assertEqual(timer.input_state(text, 'Codex', (2, y, True)), 'absent')
+
+    def test_ruled_input_boxes(self):
         cases = [
             ('Codex', screen('• done', RULE, '\x1b[1m›\x1b[0m \x1b[2mAsk Codex to do anything\x1b[0m', RULE,
                              '  model · dir'), 'empty'),
             ('Codex', screen(RULE, '\x1b[1m›\x1b[0m draft here', RULE), 'draft'),
             ('Codex', screen(RULE, '› first line', '  second line', RULE), 'draft'),
-            ('Claude', screen(RULE, '❯ \x1b[2mTry "edit <filepath> to…"\x1b[0m', RULE), 'empty'),
+            ('Claude', screen(RULE, '❯ \x1b[2mTry "edit <filepath> to…"\x1b[0m', RULE), 'empty'),
             ('Claude', screen(RULE, '❯ \x1b[2mrm approval-test.txt\x1b[0m', RULE, '  ⏵⏵ auto mode'), 'empty'),
             ('Claude', screen(RULE, '❯ [Pasted text #1 +12 lines]', RULE), 'draft'),
             # Usage-limit model menu: the selection cursor is not an input box.
@@ -171,11 +252,22 @@ class InputStateTests(unittest.TestCase):
         ]
         for agent, text, expected in cases:
             with self.subTest(agent=agent, expected=expected, text=text[-60:]):
-                self.assertEqual(timer.input_state(text, agent), expected)
+                self.assertEqual(timer.input_state(text, agent, cursor_at_glyph(text, agent)), expected)
 
     def test_other_escape_sequences_are_ignored(self):
         text = screen(RULE, '\x1b]0;title\x07\x1b[?25l› \x1b[2;38;5;8mplaceholder\x1b[22m', RULE)
-        self.assertEqual(timer.input_state(text, 'Codex'), 'empty')
+        self.assertEqual(timer.input_state(text, 'Codex', (2, 1, True)), 'empty')
+
+    def test_pane_input_state_reads_cursor_around_capture(self):
+        job = dict(socket='/test', pane='%0', agent='Codex')
+        text = screen(RULE, '› ', RULE)
+        for cursors, expected in ((['2 1 1 0', '2 1 1 0'], 'empty'),
+                                  (['2 1 1 0', '9 1 1 0'], 'absent'),   # screen changed during capture
+                                  (['2 1 1 1', '2 1 1 1'], 'absent'),   # tmux copy mode would take the keys
+                                  (['2 1 0 0', '2 1 0 0'], 'absent')):  # cursor hidden
+            with self.subTest(cursors=cursors), patch.object(timer, 'pane_cursor', side_effect=cursors), \
+                    patch.object(timer, 'capture_screen', return_value=text):
+                self.assertEqual(timer.pane_input_state(job), expected)
 
 
 class MessageTests(unittest.TestCase):

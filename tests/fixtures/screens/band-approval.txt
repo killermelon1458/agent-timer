@@ -1,0 +1,45 @@
+
+  [38;2;99;168;248m>_ [1m[39mOpenAI Codex[0;2m (v0.174.0)[0m
+     [2m/tmp/fixture/cx[0m
+
+[1m[38;5;3m⚠ Heads up, you have less than 25% of your weekly limit left. Run /status for a breakdown.[0m
+
+[48;2;66;66;79m
+[1;2m› [0m[48;2;66;66;79mRun this exact shell command, requesting escalated permissions since the sandbox is read-only: sleep 25 &&
+  touch approved.txt — then reply with only the word DONE.
+
+[49m
+[2m• [0mI’ll request escalated permissions for the exact command.
+
+[2m    ▸ Running sleep 25 && touch approved.txt
+[0m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[48;2;57;57;71m
+  [1mWould you like to run the following command?[0m[48;2;57;57;71m
+
+  Environment: [1mlocal[0m[48;2;57;57;71m
+
+  Reason: [3mDo you want to allow this command to wait 25 seconds and then touch approved.txt?[0m[48;2;57;57;71m
+
+  $ [38;2;137;180;250msleep[38;2;205;214;244m 25 [38;2;148;226;213m&&[38;2;205;214;244m [38;2;137;180;250mtouch[38;2;205;214;244m approved.txt[39m
+
+
+[1m[38;2;0;0;46m[48;2;99;168;248m› 1. Yes, proceed ([38;2;57;59;67my[38;2;0;0;46m)
+[0m[48;2;57;57;71m  2. Yes, and don't ask again for commands that start with `sleep 25` ([1m[38;2;205;214;244mp[0m[48;2;57;57;71m)
+  3. No, and tell Codex what to do differently ([1m[38;2;205;214;244mesc[0m[48;2;57;57;71m)
+
+[49m  [2mPress [0;1m[38;2;205;214;244menter[0;2m to confirm or [0;1m[38;2;205;214;244mesc[0;2m to cancel

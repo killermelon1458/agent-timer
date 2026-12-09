@@ -1,0 +1,233 @@
+{
+ "band-after-esc": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": ""
+ },
+ "band-approval": {
+  "agent": "Codex",
+  "cursor": [
+   110,
+   44,
+   false
+  ],
+  "size": "110x45",
+  "expected": "absent",
+  "note": "command approval dialog drawn in the composer shade; cursor hidden"
+ },
+ "band-busy-draft": {
+  "agent": "Codex",
+  "cursor": [
+   13,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "draft",
+  "note": "active turn with unsent text (footer offers tab to queue)"
+ },
+ "band-busy-empty": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": "active turn after clearing the draft"
+ },
+ "band-busy-thinking": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   40,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": "active turn, reasoning"
+ },
+ "band-busy-tool": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": "active turn, shell command running"
+ },
+ "band-done": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": ""
+ },
+ "band-draft": {
+  "agent": "Codex",
+  "cursor": [
+   17,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "draft",
+  "note": ""
+ },
+ "band-draft-blank-lines": {
+  "agent": "Codex",
+  "cursor": [
+   12,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "draft",
+  "note": "pasted Markdown draft with blank lines, drawn as blank shaded rows"
+ },
+ "band-draft-multiline": {
+  "agent": "Codex",
+  "cursor": [
+   12,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "draft",
+  "note": ""
+ },
+ "band-idle": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": "disposable pane at 110x45, terminal background reported"
+ },
+ "band-model-menu": {
+  "agent": "Codex",
+  "cursor": [
+   110,
+   44,
+   false
+  ],
+  "size": "110x45",
+  "expected": "absent",
+  "note": "/model menu; cursor hidden"
+ },
+ "band-slash-popup": {
+  "agent": "Codex",
+  "cursor": [
+   8,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "draft",
+  "note": "slash-command popup with a highlighted row above the composer"
+ },
+ "claude-after-esc": {
+  "agent": "Claude",
+  "cursor": [
+   2,
+   42,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": ""
+ },
+ "claude-draft": {
+  "agent": "Claude",
+  "cursor": [
+   14,
+   42,
+   true
+  ],
+  "size": "110x45",
+  "expected": "draft",
+  "note": ""
+ },
+ "claude-idle": {
+  "agent": "Claude",
+  "cursor": [
+   2,
+   42,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": ""
+ },
+ "claude-model-menu": {
+  "agent": "Claude",
+  "cursor": [
+   2,
+   35,
+   false
+  ],
+  "size": "110x45",
+  "expected": "absent",
+  "note": "/model menu; cursor hidden"
+ },
+ "claude-trust": {
+  "agent": "Claude",
+  "cursor": [
+   1,
+   16,
+   false
+  ],
+  "size": "110x45",
+  "expected": "absent",
+  "note": "folder trust dialog; cursor hidden"
+ },
+ "prod-busy": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   21,
+   true
+  ],
+  "size": "58x26",
+  "expected": "empty",
+  "note": "production pane at 58x26 during active work, transcript and footer redacted"
+ },
+ "prod-overlay": {
+  "agent": "Codex",
+  "cursor": [
+   52,
+   25,
+   false
+  ],
+  "size": "58x26",
+  "expected": "absent",
+  "note": "production pane at 58x26 with a copy-response overlay open; cursor hidden; transcript and footer redacted"
+ },
+ "rules-idle": {
+  "agent": "Codex",
+  "cursor": [
+   2,
+   41,
+   true
+  ],
+  "size": "110x45",
+  "expected": "empty",
+  "note": "Codex with no terminal background colour: ruled composer"
+ }
+}

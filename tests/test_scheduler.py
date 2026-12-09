@@ -23,12 +23,22 @@ import tty
 
 tty.setraw(0)
 RULE = '\u2500' * 40
+BAND = '\x1b[48;2;57;57;71m'
+STYLE = os.environ.get('RECEIVER_STYLE', 'rules')
 
 
 def draw(text):
-    body = text.replace('\n', '\r\n  ') if text else '\x1b[2mAsk anything\x1b[0m'
-    os.write(1, ('\x1b[?2004h\x1b[2J\x1b[HREADY\r\n' + RULE + '\r\n\u203a ' + body + '\r\n' + RULE
-                 + '\r\n').encode())
+    # Draw a Codex-style input box, ruled or shaded, and park the cursor at the end
+    # of the input text as Codex does.
+    lines = text.split('\n') if text else ['\x1b[2mAsk anything\x1b[22m']
+    body = '\x1b[K\r\n  '.join(lines)
+    if STYLE == 'band':
+        frame = BAND + '\x1b[K\r\n\u203a ' + body + '\x1b[K\r\n\x1b[K\r\n\x1b[49mfooter\r\n'
+    else:
+        frame = RULE + '\r\n\u203a ' + body + '\r\n' + RULE + '\r\n'
+    row = 3 + len(lines) - 1
+    col = 3 + (len(lines[-1]) if text else 0)
+    os.write(1, ('\x1b[?2004h\x1b[0m\x1b[2J\x1b[HREADY\r\n' + frame + f'\x1b[{row};{col}H').encode())
 
 
 draw('')
@@ -76,7 +86,9 @@ class SchedulerTest(unittest.TestCase):
         self.receiver = self.directory / 'receiver.py'
         self.receiver.write_text(RECEIVER)
         for session in ('one', 'multi', 'gone', 'replacement', 'expired', 'cancelled', 'mode', 'overlap'):
-            command = shlex.join(map(str, (self.directory / 'codex', self.receiver, self.directory / session)))
+            style = 'rules' if session == 'one' else 'band'
+            command = 'RECEIVER_STYLE=%s exec %s' % (style, shlex.join(map(str, (
+                self.directory / 'codex', self.receiver, self.directory / session))))
             self.tmux('-f', '/dev/null', 'new-session', '-d', '-s', session, command)
         self.assertTrue(self.wait_until(lambda: (self.directory / 'overlap').exists(), time.time() + 5))
 
