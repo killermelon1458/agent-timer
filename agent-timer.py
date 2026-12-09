@@ -894,7 +894,7 @@ def interactive(max_late):
             print('Choose ' + ' or '.join(modes) + '.')
     print(f'\nTarget:    {selected["target"]} ({selected["agent"]}, {selected["pane"]})')
     print('Execution: ' + ('now' if epoch is None else stamp(epoch)))
-    print(f'Mode:      {mode} ({MODE_HELP[mode]})')
+    print(f'Mode:      {mode}: {MODE_HELP[mode]}')
     if epoch is not None:
         print('Lateness:  ' + (f'abort if more than {max_late} minutes late' if max_late else 'no expiration'))
     print('Message:\n' + message)
