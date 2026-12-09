@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 import tempfile
 import time
@@ -13,16 +14,35 @@ import unittest
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'agent-timer.py'
+# Simulated agent: records raw input and draws a Codex-style input box (a prompt
+# glyph between two rules, with a dim placeholder) so the input-box check applies.
 RECEIVER = r"""
 import os
 import sys
 import tty
 
 tty.setraw(0)
-os.write(1, b'\x1b[?2004hREADY\r\n')
+RULE = '\u2500' * 40
+
+
+def draw(text):
+    body = text.replace('\n', '\r\n  ') if text else '\x1b[2mAsk anything\x1b[0m'
+    os.write(1, ('\x1b[?2004h\x1b[2J\x1b[HREADY\r\n' + RULE + '\r\n\u203a ' + body + '\r\n' + RULE
+                 + '\r\n').encode())
+
+
+draw('')
+text = ''
 with open(sys.argv[1], 'wb', buffering=0) as log:
     while True:
-        log.write(os.read(0, 4096))
+        data = os.read(0, 4096)
+        log.write(data)
+        chunk = data.decode('utf-8', 'replace')
+        if chunk in ('\r', '\t'):
+            text = ''
+        else:
+            text += chunk.replace('\x1b[200~', '').replace('\x1b[201~', '')
+        draw(text)
 """
 
 
@@ -74,9 +94,9 @@ class SchedulerTest(unittest.TestCase):
             time.sleep(0.2)
         return bool(predicate())
 
-    def schedule(self, target, clock, message='', *options):
+    def schedule(self, target, clock, message='', *options, mode='steer'):
         result = self.run_command(
-            self.script, *options, input=f'{target}:0.0\n{clock}\n{message}\ny\n', check=False,
+            self.script, *options, input=f'{target}:0.0\n{clock}\n{message}\n{mode}\ny\n', check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         job = re.search(r'Job (\d+) successfully created', result.stdout)[1]
@@ -94,7 +114,7 @@ class SchedulerTest(unittest.TestCase):
         self.assertIn('LC_ALL=C', spooled)
         self.assertNotIn('AGENT_TIMER_TEST_SECRET', spooled)
         self.assertNotIn('\nTMUX=', spooled)
-        _, multi = self.schedule('multi', local_time, '/multi\nline one — café\nline two\n/end')
+        _, multi = self.schedule('multi', local_time, '/multi\nline one — café\nline two\n/end', mode='')
         _, gone = self.schedule('gone', local_time)
         _, replacement = self.schedule('replacement', local_time)
         _, mode = self.schedule('mode', local_time)
@@ -128,11 +148,11 @@ class SchedulerTest(unittest.TestCase):
         for path in status:
             self.assertIn('SCHEDULER_STARTED', log_text(path))
         overlap_results = log_text(overlap_a) + log_text(overlap_b)
-        self.assertIn('Another Agent Timer job', overlap_results)
+        self.assertIn('Another Agent Timer delivery', overlap_results)
         self.assertIn('SUBMISSION_UNVERIFIED', overlap_results)
         self.assertEqual((self.directory / 'one').read_bytes(), b'\x1b[200~continue\x1b[201~\r')
         self.assertEqual((self.directory / 'multi').read_bytes(),
-                         '\x1b[200~line one — café\nline two\x1b[201~\r'.encode())
+                         '\x1b[200~line one — café\nline two\x1b[201~\t'.encode())
         self.assertIn((self.directory / 'overlap').read_bytes(),
                       (b'\x1b[200~first\x1b[201~\r', b'\x1b[200~second\x1b[201~\r'))
         for name in ('gone', 'replacement', 'expired', 'cancelled', 'mode'):
@@ -140,3 +160,64 @@ class SchedulerTest(unittest.TestCase):
         self.assertFalse(log_text(cancelled))
         self.assertNotIn('agent-timer-', self.tmux('list-buffers', check=False).stdout)
         self.assertIn('CANCELLED', self.run_command(self.script, 'history').stdout)
+
+    def test_noninteractive_cli(self):
+        """Programmatic send and schedule through the public CLI, without a terminal."""
+        def cli(*args, input=None, env=None):
+            return self.run_command(self.script, *args, input=input, check=False, env=env)
+
+        agents = json.loads(cli('agents', '--json').stdout)
+        self.assertTrue(agents['ok'])
+        by_target = {a['target']: a for a in agents['agents']}
+        self.assertEqual(by_target['one:0.0']['input_state'], 'empty')
+        self.assertEqual(by_target['one:0.0']['default_mode'], 'queue')
+        # Immediate delivery with at/atq absent from PATH: tmux, ps and python only.
+        bare = self.directory / 'bare-bin'
+        bare.mkdir()
+        for name in ('tmux', 'ps', 'python3'):
+            (bare / name).symlink_to(shutil.which(name))
+        bare_env = {**self.env, 'PATH': str(bare)}
+        message = 'line one — café "q" $(x)\n\tindented ✓'
+        result = cli('send', '--json', '--target', 'one:0.0', '--stdin', input=message + '\n', env=bare_env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        sent = json.loads(result.stdout)
+        self.assertEqual((sent['ok'], sent['kind'], sent['mode'], sent['stage']),
+                         (True, 'immediate', 'queue', 'SUBMISSION_UNVERIFIED'))
+        self.assertNotIn('café', result.stdout)
+        self.assertEqual((self.directory / 'one').read_bytes(),
+                         ('\x1b[200~' + message + '\x1b[201~\t').encode())
+        # File source with steer mode; the trailing newline of the file is dropped.
+        message_file = self.directory / 'message.md'
+        message_file.write_text('# Heading\n\n- item\n')
+        result = cli('send', '--target', '%' + by_target['multi:0.0']['pane'][1:], '--mode', 'steer',
+                     '--message-file', message_file)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.directory / 'multi').read_bytes(), b'\x1b[200~# Heading\n\n- item\x1b[201~\r')
+        # Unsafe state: unsent text in the input box is never overwritten.
+        self.tmux('send-keys', '-t', 'gone:0.0', '-l', 'draft')
+        self.assertTrue(self.wait_until(lambda: (self.directory / 'gone').read_bytes() == b'draft', time.time() + 5))
+        result = cli('send', '--json', '--target', 'gone:0.0', '--message', 'x')
+        self.assertEqual(result.returncode, 4, result.stdout)
+        self.assertEqual(json.loads(result.stdout)['stage'], 'UNSAFE_INPUT_STATE')
+        self.assertEqual((self.directory / 'gone').read_bytes(), b'draft')
+        # Invalid targets fail without sending anything.
+        for target, code in (('nosuch:0.0', 3), ('%999', 3), ('one', 2)):
+            result = cli('send', '--json', '--target', target, '--message', 'x')
+            self.assertEqual(result.returncode, code, (target, result.stdout))
+            self.assertFalse(json.loads(result.stdout)['ok'])
+        # Scheduled job through the CLI, listed and cancelled noninteractively.
+        result = cli('schedule', '--json', '--target', 'cancelled:0.0', '--at', 'in 5 minutes',
+                     '--message', 'later')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        job = json.loads(result.stdout)
+        self.jobs.append((job['job_id'], None))
+        self.assertEqual((job['verification'], job['mode'], job['in_queue']), ('scheduler_accepted', 'queue', True))
+        listed = json.loads(cli('list', '--json').stdout)
+        self.assertIn(job['job_id'], [j['job_id'] for j in listed['jobs']])
+        self.assertEqual(cli('cancel', job['job_id'], '--json').returncode, 2)
+        cancelled = json.loads(cli('cancel', job['job_id'], '--yes', '--json').stdout)
+        self.assertTrue(cancelled['cancelled'])
+        history = json.loads(cli('history', '--json').stdout)
+        kinds = {r['kind'] for r in history['records']}
+        self.assertEqual(kinds, {'immediate', 'scheduled'})
+        self.assertEqual((self.directory / 'cancelled').read_bytes(), b'')
