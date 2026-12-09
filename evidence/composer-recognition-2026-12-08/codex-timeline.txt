@@ -1,0 +1,11 @@
+# Disposable Codex (band layout) transcript excerpt, user prompts (›) and replies (•)
+› Reply with exactly: AT-B1 OK
+• AT-B1 OK
+› Request escalated permissions and run this exact shell command: sleep 30 && touch b2.txt — then reply wi
+  only DONE-B2.
+• I’ll request escalated permissions for the exact command.
+› # AT-B2 steering instruction
+  • When your current command finishes, include the marker STEER-B2 in your final reply.
+• DONE-B2 STEER-B2
+› Reply with exactly: AT-B3 QUEUED
+• AT-B3 QUEUED

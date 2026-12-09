@@ -140,3 +140,7 @@ The supported installer (`./install.sh`) replaced `~/.local/bin/agent-timer`. Th
 ## Cleanup
 
 The disposable tmux server, both disposable Codex threads and both disposable Claude Code projects were removed after testing; see the commit containing this report. The test prompts remain in the shared Codex and Claude Code prompt histories, which were not edited.
+
+## Follow-up (December 8, 2026): shaded Codex composer
+
+The input-box check described here recognized only the ruled composer that Codex draws when the terminal does not report its background colour. Attached terminals get a shaded composer with no rules, which was refused. [COMPOSER_RECOGNITION_QUALIFICATION.md](COMPOSER_RECOGNITION_QUALIFICATION.md) covers the fix: either frame is accepted, and the visible cursor must be inside the input box.

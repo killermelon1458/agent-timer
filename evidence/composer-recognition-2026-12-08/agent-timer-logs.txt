@@ -1,0 +1,75 @@
+## IMMEDIATE_DELIVERY_STARTED: now-13c622ef7cd1
+2026-12-08T22:13:34-06:00 IMMEDIATE_DELIVERY_STARTED: now-13c622ef7cd1
+2026-12-08T22:13:34-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode queue
+2026-12-08T22:13:34-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:13:34-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:13:36-06:00 SUBMISSION_ATTEMPTED: sending one Tab.
+2026-12-08T22:13:36-06:00 SUBMISSION_UNVERIFIED: tmux accepted Tab; application confirmation unavailable.
+
+## IMMEDIATE_DELIVERY_STARTED: now-4df9dec2983e
+2026-12-08T22:13:48-06:00 IMMEDIATE_DELIVERY_STARTED: now-4df9dec2983e
+2026-12-08T22:13:48-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode steer
+2026-12-08T22:13:48-06:00 UNSAFE_INPUT_STATE: before paste: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).
+2026-12-08T22:13:48-06:00 ABORTED: Refusing to deliver: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).
+
+## IMMEDIATE_DELIVERY_STARTED: now-2fd2227c4b93
+2026-12-08T22:13:58-06:00 IMMEDIATE_DELIVERY_STARTED: now-2fd2227c4b93
+2026-12-08T22:13:58-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode steer
+2026-12-08T22:13:58-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:13:58-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:14:00-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-08T22:14:00-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+## IMMEDIATE_DELIVERY_STARTED: now-67197c5c2e4d
+2026-12-08T22:14:01-06:00 IMMEDIATE_DELIVERY_STARTED: now-67197c5c2e4d
+2026-12-08T22:14:01-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode queue
+2026-12-08T22:14:01-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:14:01-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:14:03-06:00 SUBMISSION_ATTEMPTED: sending one Tab.
+2026-12-08T22:14:03-06:00 SUBMISSION_UNVERIFIED: tmux accepted Tab; application confirmation unavailable.
+
+## IMMEDIATE_DELIVERY_STARTED: now-13bf9b3519bd
+2026-12-08T22:14:38-06:00 IMMEDIATE_DELIVERY_STARTED: now-13bf9b3519bd
+2026-12-08T22:14:38-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode queue
+2026-12-08T22:14:38-06:00 UNSAFE_INPUT_STATE: before paste: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).
+2026-12-08T22:14:38-06:00 ABORTED: Refusing to deliver: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).
+
+## IMMEDIATE_DELIVERY_STARTED: now-7f752f4bafce
+2026-12-08T22:14:39-06:00 IMMEDIATE_DELIVERY_STARTED: now-7f752f4bafce
+2026-12-08T22:14:40-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode queue
+2026-12-08T22:14:40-06:00 UNSAFE_INPUT_STATE: before paste: the input box already contains unsent text.
+2026-12-08T22:14:40-06:00 ABORTED: Refusing to deliver: the input box already contains unsent text.
+
+## IMMEDIATE_DELIVERY_STARTED: now-b884ec0aecd9
+2026-12-08T22:14:53-06:00 IMMEDIATE_DELIVERY_STARTED: now-b884ec0aecd9
+2026-12-08T22:14:53-06:00 TARGET_VERIFIED: det:0.0 Codex PID 3360173 mode queue
+2026-12-08T22:14:53-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:14:53-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:14:55-06:00 SUBMISSION_ATTEMPTED: sending one Tab.
+2026-12-08T22:14:55-06:00 SUBMISSION_UNVERIFIED: tmux accepted Tab; application confirmation unavailable.
+
+## IMMEDIATE_DELIVERY_STARTED: now-2c490050dbec
+2026-12-08T22:14:55-06:00 IMMEDIATE_DELIVERY_STARTED: now-2c490050dbec
+2026-12-08T22:14:55-06:00 TARGET_VERIFIED: cl:0.0 Claude PID 3410951 mode enter
+2026-12-08T22:14:55-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:14:55-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:14:57-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-08T22:14:57-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+
+## SCHEDULER_STARTED
+2026-12-08T22:15:00-06:00 SCHEDULER_STARTED
+2026-12-08T22:15:00-06:00 DELIVERY_STARTED
+2026-12-08T22:15:00-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode queue
+2026-12-08T22:15:00-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:15:00-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:15:02-06:00 SUBMISSION_ATTEMPTED: sending one Tab.
+2026-12-08T22:15:02-06:00 SUBMISSION_UNVERIFIED: tmux accepted Tab; application confirmation unavailable.
+
+## IMMEDIATE_DELIVERY_STARTED: now-2f937ff866fc
+2026-12-08T22:19:16-06:00 IMMEDIATE_DELIVERY_STARTED: now-2f937ff866fc
+2026-12-08T22:19:17-06:00 TARGET_VERIFIED: band:0.0 Codex PID 3394319 mode steer
+2026-12-08T22:19:17-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T22:19:17-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T22:19:19-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-08T22:19:19-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+

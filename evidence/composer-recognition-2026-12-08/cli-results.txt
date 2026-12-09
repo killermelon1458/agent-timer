@@ -1,0 +1,299 @@
+# Public CLI results (send/schedule --json). Test directory shown as $TEST.
+## B1
+{
+  "ok": true,
+  "operation": "send",
+  "delivery_id": "now-13c622ef7cd1",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "queue",
+  "key": "Tab",
+  "started": "2026-12-08T22:13:34-06:00",
+  "finished": "2026-12-08T22:13:36-06:00",
+  "stage": "SUBMISSION_UNVERIFIED",
+  "verification": "tmux_accepted_key",
+  "application_acceptance": "unverified",
+  "message_chars": 28,
+  "log": "$TEST/state/agent-timer/13c622ef7cd14a878c45489b76c60527.log"
+}
+
+## B2a-approval
+{
+  "ok": false,
+  "operation": "send",
+  "error": {
+    "code": "unsafe_state",
+    "message": "Refusing to deliver: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).",
+    "stage": "UNSAFE_INPUT_STATE"
+  },
+  "delivery_id": "now-4df9dec2983e",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "steer",
+  "key": "Enter",
+  "started": "2026-12-08T22:13:48-06:00",
+  "finished": "2026-12-08T22:13:48-06:00",
+  "stage": "UNSAFE_INPUT_STATE",
+  "verification": "none",
+  "application_acceptance": "unverified",
+  "message_chars": 175,
+  "log": "$TEST/state/agent-timer/4df9dec2983e4efca8e3dd6568b3ed4f.log"
+}
+
+## B2b-steer
+{
+  "ok": true,
+  "operation": "send",
+  "delivery_id": "now-2fd2227c4b93",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "steer",
+  "key": "Enter",
+  "started": "2026-12-08T22:13:58-06:00",
+  "finished": "2026-12-08T22:14:00-06:00",
+  "stage": "SUBMISSION_UNVERIFIED",
+  "verification": "tmux_accepted_key",
+  "application_acceptance": "unverified",
+  "message_chars": 175,
+  "log": "$TEST/state/agent-timer/2fd2227c4b934131be06ce0a288f1e9e.log"
+}
+
+## B3-queue
+{
+  "ok": true,
+  "operation": "send",
+  "delivery_id": "now-67197c5c2e4d",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "queue",
+  "key": "Tab",
+  "started": "2026-12-08T22:14:01-06:00",
+  "finished": "2026-12-08T22:14:03-06:00",
+  "stage": "SUBMISSION_UNVERIFIED",
+  "verification": "tmux_accepted_key",
+  "application_acceptance": "unverified",
+  "message_chars": 32,
+  "log": "$TEST/state/agent-timer/67197c5c2e4d4ec1bceae4c13dffb9b8.log"
+}
+
+## B4-schedule
+{
+  "ok": true,
+  "operation": "schedule",
+  "job_id": "91",
+  "token": "3f1874e8e6dd4c28925842819f776cde",
+  "kind": "scheduled",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "queue",
+  "key": "Tab",
+  "requested_time": "22:15",
+  "scheduled_for": "2026-12-08T22:15:00-06:00",
+  "timezone": "CST",
+  "max_late_minutes": 15,
+  "verification": "scheduler_accepted",
+  "in_queue": true,
+  "message_chars": 35,
+  "log": "$TEST/state/agent-timer/3f1874e8e6dd4c28925842819f776cde.log"
+}
+
+## R1-ruled
+{
+  "ok": true,
+  "operation": "send",
+  "delivery_id": "now-b884ec0aecd9",
+  "kind": "immediate",
+  "target": {
+    "target": "det:0.0",
+    "pane": "%0",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3360173,
+    "agent": "Codex",
+    "agent_pid": 3360173
+  },
+  "agent": "Codex",
+  "mode": "queue",
+  "key": "Tab",
+  "started": "2026-12-08T22:14:53-06:00",
+  "finished": "2026-12-08T22:14:55-06:00",
+  "stage": "SUBMISSION_UNVERIFIED",
+  "verification": "tmux_accepted_key",
+  "application_acceptance": "unverified",
+  "message_chars": 28,
+  "log": "$TEST/state/agent-timer/b884ec0aecd943149957ace0e172e0b1.log"
+}
+
+## C1-claude
+{
+  "ok": true,
+  "operation": "send",
+  "delivery_id": "now-2c490050dbec",
+  "kind": "immediate",
+  "target": {
+    "target": "cl:0.0",
+    "pane": "%4",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3410951,
+    "agent": "Claude",
+    "agent_pid": 3410951
+  },
+  "agent": "Claude",
+  "mode": "enter",
+  "key": "Enter",
+  "started": "2026-12-08T22:14:55-06:00",
+  "finished": "2026-12-08T22:14:57-06:00",
+  "stage": "SUBMISSION_UNVERIFIED",
+  "verification": "tmux_accepted_key",
+  "application_acceptance": "unverified",
+  "message_chars": 39,
+  "log": "$TEST/state/agent-timer/2c490050dbec43449c3d9f6709627117.log"
+}
+
+## M1-menu
+{
+  "ok": false,
+  "operation": "send",
+  "error": {
+    "code": "unsafe_state",
+    "message": "Refusing to deliver: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).",
+    "stage": "UNSAFE_INPUT_STATE"
+  },
+  "delivery_id": "now-13bf9b3519bd",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "queue",
+  "key": "Tab",
+  "started": "2026-12-08T22:14:38-06:00",
+  "finished": "2026-12-08T22:14:38-06:00",
+  "stage": "UNSAFE_INPUT_STATE",
+  "verification": "none",
+  "application_acceptance": "unverified",
+  "message_chars": 12,
+  "log": "$TEST/state/agent-timer/13bf9b3519bd42439ba46eb4a5624710.log"
+}
+
+## M2-draft
+{
+  "ok": false,
+  "operation": "send",
+  "error": {
+    "code": "unsafe_state",
+    "message": "Refusing to deliver: the input box already contains unsent text.",
+    "stage": "UNSAFE_INPUT_STATE"
+  },
+  "delivery_id": "now-7f752f4bafce",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "queue",
+  "key": "Tab",
+  "started": "2026-12-08T22:14:39-06:00",
+  "finished": "2026-12-08T22:14:40-06:00",
+  "stage": "UNSAFE_INPUT_STATE",
+  "verification": "none",
+  "application_acceptance": "unverified",
+  "message_chars": 13,
+  "log": "$TEST/state/agent-timer/7f752f4bafce44f1ad623ec9969249d5.log"
+}
+
+## M3-copymode
+{
+  "ok": false,
+  "operation": "send",
+  "error": {
+    "code": "target",
+    "message": "Pane %3 has no recognized Codex or Claude foreground process, or is in a tmux mode, dead, or has input disabled.",
+    "stage": null
+  }
+}
+
+## I1-installed
+{
+  "ok": true,
+  "operation": "send",
+  "delivery_id": "now-2f937ff866fc",
+  "kind": "immediate",
+  "target": {
+    "target": "band:0.0",
+    "pane": "%3",
+    "socket": "$TEST/tm.sock",
+    "server_pid": 3360172,
+    "pane_pid": 3394319,
+    "agent": "Codex",
+    "agent_pid": 3394319
+  },
+  "agent": "Codex",
+  "mode": "steer",
+  "key": "Enter",
+  "started": "2026-12-08T22:19:16-06:00",
+  "finished": "2026-12-08T22:19:19-06:00",
+  "stage": "SUBMISSION_UNVERIFIED",
+  "verification": "tmux_accepted_key",
+  "application_acceptance": "unverified",
+  "message_chars": 35,
+  "log": "$TEST/state/agent-timer/2f937ff866fc43f98926fd85f42823de.log"
+}
+

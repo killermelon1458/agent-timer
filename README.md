@@ -108,9 +108,15 @@ Jobs scheduled by earlier versions have no mode. They keep their original behavi
 
 ### Safety checks
 
-Before pasting, Agent Timer captures the pane and requires an empty agent input box. Codex and Claude Code draw it as a prompt glyph (`›` or `❯`) between two horizontal rules, with placeholder and suggestion text drawn dim. Delivery is refused with exit status 4 when:
+Before pasting, Agent Timer captures the pane and requires an empty agent input box. It recognizes the box from three things:
 
-- a menu, dialog, or other screen replaces the input box. This covers the Codex usage-limit model-switch menu, the `/model` and `/new` menus, Claude Code permission prompts and the folder-trust dialog;
+- a prompt glyph (`›` for Codex, `❯` for Claude Code) starting the input row;
+- a frame around the input rows: either a horizontal rule above and below (Claude Code, and Codex when the terminal does not report its background colour), or a shaded band in one background colour with a blank shaded row above and below (Codex when the terminal reports its background colour; any shade is accepted);
+- the visible terminal cursor inside that box. Codex and Claude Code hide the cursor or move it away while a menu, approval prompt, trust dialog or overlay has the keyboard. Codex also draws earlier messages and its approval dialogs in the same shade as the input box, so the frame alone is not trusted.
+
+None of these depend on the pane size. Placeholder and suggestion text is drawn dim; anything else in the box counts as unsent text. The cursor is read before and after the capture. If it moved, or the pane is in a tmux mode such as copy mode, the box is not trusted. Delivery is refused with exit status 4 when:
+
+- a menu, dialog, or other screen replaces the input box. This covers the Codex usage-limit model-switch menu, command approval prompts, the `/model` and `/new` menus, Claude Code permission prompts and the folder-trust dialogs;
 - the input box already holds unsent text. That text is never overwritten or merged.
 
 After the paste, the input box must still be visible and must contain text before the key is sent. Otherwise no key is sent, and the pasted text may remain as a draft.
@@ -173,7 +179,7 @@ The machine must be awake when a scheduled job runs, and the original tmux serve
 
 ### Busy agents and known hazards
 
-- Queue and steer results were qualified on idle, generating, streaming, and tool-running agents. See `PROGRAMMATIC_CLI_QUALIFICATION.md` and `ACTIVE_AGENT_QUALIFICATION.md`.
+- Queue and steer results were qualified on idle, generating, streaming, and tool-running agents. See `PROGRAMMATIC_CLI_QUALIFICATION.md`, `ACTIVE_AGENT_QUALIFICATION.md` and, for the shaded Codex input box, `COMPOSER_RECOGNITION_QUALIFICATION.md`.
 - After a usage limit, Codex can open a model-switch menu. The safety check refuses delivery while it is open; the job then aborts and is not retried. Check the pane before relying on a follow-up job.
 - Agent Timer does not detect a usage limit that has not opened a menu. A message delivered then is rejected by the agent.
 - Codex's own `codex queue --thread` command queues to a thread ID without keystrokes. tmux panes do not expose which thread a Codex process is showing, so Agent Timer does not use it.
@@ -225,8 +231,10 @@ agent-timer/
 ├── QUALIFICATION.md
 ├── ACTIVE_AGENT_QUALIFICATION.md
 ├── PROGRAMMATIC_CLI_QUALIFICATION.md
+├── COMPOSER_RECOGNITION_QUALIFICATION.md
 ├── evidence/
 ├── tests/
+│   └── fixtures/screens/   recorded terminal screens for the input-box check
 └── .gitignore
 ```
 
