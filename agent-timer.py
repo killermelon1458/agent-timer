@@ -1046,7 +1046,8 @@ def build_parser():
                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--max-late', type=int, default=15, metavar='MINUTES',
                         help='abort a scheduled job more than this many minutes late (default 15; 0 disables)')
-    sub = parser.add_subparsers(dest='command', parser_class=Parser)
+    sub = parser.add_subparsers(dest='command', parser_class=Parser,
+                                metavar='{send,schedule,agents,list,cancel,history,check}')
 
     def common(p, target=False, message=False):
         p.add_argument('--json', action='store_true', help='print one JSON object on stdout')
