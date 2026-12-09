@@ -1,0 +1,37 @@
+# codex queue investigation (Codex 0.174.0, disposable TUI started with --no-daemon --disable hooks)
+# Times UTC (CST+6). Thread A = 01a25861… (first conversation). Thread B = 01a25865… (created by /new at ~01:22).
+# Commands: codex queue --disable daemon_auto_start --thread <A> --message '<text>'
+# 01:19 idle; 01:20 /new worktree menu open (menu stayed open, unchanged); 01:20 unsent draft in composer (draft kept);
+# 01:21 queued at 01:21:01 during a story turn (turn completed, queued turn started after, trigger=queue);
+# 01:23 queued to thread A after /new: ran as a hidden background turn in A while the TUI showed thread B.
+01:19:15.609 task_started trigger=user
+01:19:16.088 message user (4 words): Reply with exactly: READY-1
+01:19:16.980 message assistant (1 words): READY-1
+01:19:17.008 task_complete 
+01:19:38.192 task_started trigger=queue
+01:19:38.206 message user (4 words): Reply with exactly: QUEUED-CLI-1
+01:19:39.433 message assistant (1 words): QUEUED-CLI-1
+01:19:39.437 task_complete 
+01:20:28.186 task_started trigger=queue
+01:20:28.200 message user (4 words): Reply with exactly: MENU-Q
+01:20:28.917 message assistant (1 words): MENU-Q
+01:20:28.920 task_complete 
+01:20:48.185 task_started trigger=queue
+01:20:48.198 message user (4 words): Reply with exactly: DRAFT-Q
+01:20:49.040 message assistant (1 words): DRAFT-Q
+01:20:49.043 task_complete 
+01:21:00.705 task_started trigger=user
+01:21:00.719 message user (20 words): Write a 300-word story about a lighthouse keeper, as plain p
+01:21:29.214 message assistant (301 words): On the night the lighthouse went dark, Mara was halfway thro
+01:21:29.233 task_complete 
+01:21:29.236 task_started trigger=queue
+01:21:29.247 message user (4 words): Reply with exactly: STREAM-Q
+01:21:30.419 message assistant (1 words): STREAM-Q
+01:21:30.422 task_complete 
+01:23:18.185 task_started trigger=queue
+01:23:18.197 message user (4 words): Reply with exactly: OLDTHREAD-Q
+01:23:19.113 message assistant (1 words): OLDTHREAD-Q
+01:23:19.116 task_complete 
+
+# File descriptors held by the TUI process after /new (names only):
+thread-writer-locks/01a25861-….lock, thread-writer-locks/01a25865-….lock, rollout-…-01a25861-….jsonl (thread A still open; thread B had no rollout yet)

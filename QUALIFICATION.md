@@ -64,3 +64,5 @@ The final job qualified the installed CLI, the real atd scheduler, and prompt su
 Codex and Claude Code lack a shared stable application-level acknowledgement interface for terminal keystrokes. Pane text can be a draft, echo, historical output, a menu, or a usage-limit notice. Version-specific rollout or pane evidence is appropriate for qualification, while the utility reports only what it can establish from tmux. The two-second delay and single Enter were verified with the installed agent versions. There is no portable promise that future versions or busy prompts will behave identically.
 
 The follow-up qualification for agents that are busy when a job runs is in `ACTIVE_AGENT_QUALIFICATION.md` (December 7, 2026). It replaces the statement above that busy prompts were untested, for Claude Code 2.1.337 and Codex 0.174.0.
+
+The programmatic interface, immediate delivery, Codex queue and steer modes, and the input-box safety check are qualified in `PROGRAMMATIC_CLI_QUALIFICATION.md` (December 8, 2026).

@@ -119,3 +119,7 @@ No change was made to Agent Timer's behavior. Options, in order of preference:
 ## Cleanup
 
 The disposable tmux server, both test agents, the isolated state, temporary work directories and the two disposable Codex sessions (`codex delete --force <uuid>`) were removed, as was the disposable Claude transcript directory. The test prompts remain in Claude Code's shared prompt history file, which was not edited because production sessions write to it. No test jobs remain in `atq`. Production tmux sessions, the installed executable, and production Agent Timer state were not modified. The evidence directory `evidence/active-agent-2026-12-07/` holds the condensed transcripts, delivery logs, filesystem timestamps and pane excerpts, with the test path shown as `$TEST`.
+
+## Follow-up (December 8, 2026)
+
+Recommendation 1 was implemented as the default Codex `queue` mode, together with an input-box safety check that refuses menus such as the usage-limit model-switch menu. Recommendation 3 was evaluated: `codex queue` works but cannot be tied to a tmux pane reliably. See `PROGRAMMATIC_CLI_QUALIFICATION.md`.

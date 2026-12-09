@@ -1,0 +1,28 @@
+test_ambiguous_and_missing_targets ... ok
+test_cancel_json_requires_yes ... ok
+test_send_failure_maps_exit_status ... ok
+test_send_never_touches_scheduler_and_records_history ... ok
+test_usage_errors ... ok
+test_cancelled_early_and_expired_do_not_verify_or_inject ... ok
+test_default_and_multiline_messages ... ok
+test_enter_failure_reports_attempt_without_confirmation ... ok
+test_failed_paste_cleans_buffer ... ok
+test_failure_after_paste_never_sends_enter ... ok
+test_pane_format_error_is_actionable ... ok
+test_legacy_job_keeps_enter_without_screen_check ... ok
+test_queue_sends_tab_after_checks ... ok
+test_screen_check_can_be_disabled ... ok
+test_steer_and_claude_send_enter ... ok
+test_unsafe_state_after_paste_sends_no_key ... ok
+test_unsafe_state_before_paste_touches_nothing ... ok
+test_codex_and_claude_input_boxes ... ok
+test_other_escape_sequences_are_ignored ... ok
+test_invalid_sources ... ok
+test_modes ... ok
+test_sources ... ok
+test_absolute_and_relative ... ok
+test_past_confirmation_and_invalid_times ... ok
+test_delivery_and_safe_aborts ... ok
+Programmatic send and schedule through the public CLI, without a terminal. ... ok
+Ran 26 tests in 82.517s
+OK

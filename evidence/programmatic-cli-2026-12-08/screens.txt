@@ -1,0 +1,70 @@
+# Codex /model menu before and after a refused send (C8):
+  6. GPT-6-Sol              Legacy model for coding and everyday work.
+  7. GPT-6-Luna             Fast and affordable model for easier tasks.
+  8. GPT-5.6-Luna           Legacy fast model for simpler tasks.
+  enter select · esc back
+---- after
+  6. GPT-6-Sol              Legacy model for coding and everyday work.
+  7. GPT-6-Luna             Fast and affordable model for easier tasks.
+  8. GPT-5.6-Luna           Legacy fast model for simpler tasks.
+  enter select · esc back
+
+# Interactive 'now' in a real terminal (I1):
+reply with exactly AT-I1 OK
+Delivery is refused if the agent shows a menu, a dialog, or unsent text instead of an empty input box.
+Send this message now? [Y/n]:
+[OK] Original pane and foreground agent verified
+2026-12-08T19:47:23-06:00 IMMEDIATE_DELIVERY_STARTED: now-de592f6d966a
+2026-12-08T19:47:23-06:00 TARGET_VERIFIED: cx:0.0 Codex PID 1773776 mode queue
+2026-12-08T19:47:23-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T19:47:24-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T19:47:26-06:00 SUBMISSION_ATTEMPTED: sending one Tab.
+2026-12-08T19:47:26-06:00 SUBMISSION_UNVERIFIED: tmux accepted Tab; application confirmation unavailable.
+[OK] Delivery now-de592f6d966a: Tab sent. Check the agent pane to confirm it accepted the message.
+EXIT=0
+
+# Interactive run with at missing from PATH (I2):
+Missing packages: at
+[WARNING] at is not installed: scheduling is unavailable; "now" still works.
+Available agent panes:
+  1. cl:0.0                    Claude (%1)
+  2. cltrust:0.0               Claude (%3)
+  3. cx:0.0                    Codex (%0)
+Select pane (number or exact target): n
+Invalid selection. Choose a listed pane.
+Select pane (number or exact target): %1
+Current host time: Tuesday, December 08, 2026, 07:47 PM CST
+Examples: now | 10:06 PM | 22:06 | tomorrow 8 AM | in 30 minutes | 2026-12-03 14:30
+Send time: in 5 minutes
+Scheduling is unavailable on this host (see the warnings above). Enter "now" or fix atd.
+Send time: now
+AT-I2: reply with exactly AT-I2 OK
+Message [continue; /multi for multiline]:
+Target:    cl:0.0 (Claude, %1)
+Execution: now
+Mode:      enter (press Enter (Claude Code queues it while busy))
+Message:
+AT-I2: reply with exactly AT-I2 OK
+Delivery is refused if the agent shows a menu, a dialog, or unsent text instead of an empty input box.
+Send this message now? [Y/n]: y
+[OK] Original pane and foreground agent verified
+2026-12-08T19:47:44-06:00 IMMEDIATE_DELIVERY_STARTED: now-bf26e01ed2c5
+2026-12-08T19:47:44-06:00 TARGET_VERIFIED: cl:0.0 Claude PID 1816992 mode enter
+2026-12-08T19:47:44-06:00 INPUT_READY: empty agent input box visible.
+2026-12-08T19:47:44-06:00 MESSAGE_INJECTED: tmux accepted the paste request.
+2026-12-08T19:47:46-06:00 SUBMISSION_ATTEMPTED: sending one Enter.
+2026-12-08T19:47:46-06:00 SUBMISSION_UNVERIFIED: tmux accepted Enter; application confirmation unavailable.
+[OK] Delivery now-bf26e01ed2c5: Enter sent. Check the agent pane to confirm it accepted the message.
+EXIT=0
+
+# Installed executable started from /tmp without arguments (disposable server, interrupted at the pane prompt):
+[OK] Required commands are installed
+[OK] atd.service is active
+[OK] atd.service is enabled at boot
+[OK] Scheduler queue is accessible
+Available agent panes:
+  1. cl:0.0                    Claude (%1)
+  2. cx:0.0                    Codex (%0)
+Select pane (number or exact target): ^C
+[ERROR] Cancelled.
+EXIT=1

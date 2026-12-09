@@ -1,0 +1,21 @@
+# JSON results returned by agent-timer (message text is never included). Observed exit statuses: successes 0; S1, C8, C9 4; C6-concurrent-a 5; S2 3.
+S1-claude-permission: {'ok': False, 'operation': 'send', 'delivery_id': 'now-43bb6a4f9ff6', 'mode': 'enter', 'key': 'Enter', 'stage': 'UNSAFE_INPUT_STATE', 'verification': 'none'} error=unsafe_state: Refusing to deliver: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).
+C1-idle-queue: {'ok': True, 'operation': 'send', 'delivery_id': 'now-0efbd921b2c3', 'mode': 'queue', 'key': 'Tab', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C2-generating-queue: {'ok': True, 'operation': 'send', 'delivery_id': 'now-60adb29dd7f1', 'mode': 'queue', 'key': 'Tab', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C3-streaming-queue: {'ok': True, 'operation': 'send', 'delivery_id': 'now-2c4aa73ac201', 'mode': 'queue', 'key': 'Tab', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C4-streaming-queue: {'ok': True, 'operation': 'send', 'delivery_id': 'now-4cb1a572abc3', 'mode': 'queue', 'key': 'Tab', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C5-tool-queue-1: {'ok': True, 'operation': 'send', 'delivery_id': 'now-e0d34e234d36', 'mode': 'queue', 'key': 'Tab', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C6-concurrent-a: {'ok': False, 'operation': 'send', 'delivery_id': 'now-4953237ef314', 'mode': 'queue', 'key': 'Tab', 'stage': 'ABORTED', 'verification': 'none'} error=busy: Another Agent Timer delivery is in progress for this pane.
+C6-concurrent-b: {'ok': True, 'operation': 'send', 'delivery_id': 'now-7c75b777a5ca', 'mode': 'queue', 'key': 'Tab', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C7-tool-steer: {'ok': True, 'operation': 'send', 'delivery_id': 'now-c4500611f418', 'mode': 'steer', 'key': 'Enter', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+C8-menu-refusal: {'ok': False, 'operation': 'send', 'delivery_id': 'now-7b8b8f706206', 'mode': 'queue', 'key': 'Tab', 'stage': 'UNSAFE_INPUT_STATE', 'verification': 'none'} error=unsafe_state: Refusing to deliver: no agent input box is visible (a menu, dialog, or unrecognized screen may be open).
+C9-draft-refusal: {'ok': False, 'operation': 'send', 'delivery_id': 'now-75dcb9ae9b9b', 'mode': 'steer', 'key': 'Enter', 'stage': 'UNSAFE_INPUT_STATE', 'verification': 'none'} error=unsafe_state: Refusing to deliver: the input box already contains unsent text.
+L1-idle: {'ok': True, 'operation': 'send', 'delivery_id': 'now-112a7d48195b', 'mode': 'enter', 'key': 'Enter', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+L6-busy-immediate: {'ok': True, 'operation': 'send', 'delivery_id': 'now-4d6ecb25a5a6', 'mode': 'enter', 'key': 'Enter', 'stage': 'SUBMISSION_UNVERIFIED', 'verification': 'tmux_accepted_key'} 
+S2-closed-target: {'ok': False, 'operation': 'send'} error=target: No tmux pane matches %3.
+J1: {'ok': True, 'operation': 'schedule', 'job_id': '55', 'mode': 'queue', 'key': 'Tab', 'verification': 'scheduler_accepted', 'scheduled_for': '2026-12-08T19:41:00-06:00', 'in_queue': True} 
+J2: {'ok': True, 'operation': 'schedule', 'job_id': '56', 'mode': 'queue', 'key': 'Tab', 'verification': 'scheduler_accepted', 'scheduled_for': '2026-12-08T19:42:00-06:00', 'in_queue': True} 
+J3: {'ok': True, 'operation': 'schedule', 'job_id': '57', 'mode': 'enter', 'key': 'Enter', 'verification': 'scheduler_accepted', 'scheduled_for': '2026-12-08T19:41:00-06:00', 'in_queue': True} 
+J4: {'ok': True, 'operation': 'schedule', 'job_id': '58', 'mode': 'enter', 'key': 'Enter', 'verification': 'scheduler_accepted', 'scheduled_for': '2026-12-08T19:42:00-06:00', 'in_queue': True} 
+J5: {'ok': True, 'operation': 'schedule', 'job_id': '59', 'mode': 'enter', 'key': 'Enter', 'verification': 'scheduler_accepted', 'scheduled_for': '2026-12-08T19:46:00-06:00', 'in_queue': True} 
+J6: {'ok': True, 'operation': 'schedule', 'job_id': '60', 'mode': 'enter', 'key': 'Enter', 'verification': 'scheduler_accepted', 'scheduled_for': '2026-12-08T19:50:00-06:00', 'in_queue': True} 

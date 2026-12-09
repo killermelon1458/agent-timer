@@ -1,0 +1,74 @@
+# Codex 0.174.0 thread B (disposable), delivered through agent-timer (source build, then identical installed build). Times UTC (CST+6).
+# AT-Q1 idle queue; AT-Q2 queue during thinking; AT-Q3/Q4 queue during a streaming reply (screen at send in C4 below);
+# AT-T1 queue during a 25 s shell command, then two concurrent sends (Q2a refused exit 5, Q2b queued); AT-T2 steer during a 20 s command;
+# AT-J1/J2 scheduled by atd jobs 55/56 at 19:41/19:42 CST (J2 arrived during J1's 75 s command); AT-I1 interactive 'now' in a real terminal.
+01:33:39.401 task_started trigger=user
+01:33:39.626 message user (6 words): AT-Q1: reply with exactly AT-Q1 OK
+01:33:40.453 message assistant (2 words): AT-Q1 OK
+01:33:40.457 task_complete 
+01:33:57.341 task_started trigger=user
+01:33:57.355 message user (19 words): AT-Q2: write a 200-word story about a clockmaker as plain pa …  AT-Q2-END
+01:34:12.049 message assistant (201 words): At dawn Mara unlocked the clock shop and found every pendulu …  AT-Q2-END
+01:34:12.057 task_complete 
+01:34:12.073 task_started trigger=user
+01:34:12.087 message user (6 words): AT-Q2-FU: reply with exactly AT-Q2-FU OK
+01:34:13.148 message assistant (2 words): AT-Q2-FU OK
+01:34:13.152 task_complete 
+01:34:52.865 task_started trigger=user
+01:34:52.878 message user (20 words): AT-Q3: write a 350-word story about a ferry pilot as plain p …  AT-Q3-END
+01:35:18.569 message assistant (351 words): The first ferry left Bracken Island before sunrise. Nell cou …  AT-Q3-END
+01:35:18.582 task_complete 
+01:35:18.591 task_started trigger=user
+01:35:18.604 message user (6 words): AT-Q3-FU: reply with exactly AT-Q3-FU OK
+01:35:21.583 message assistant (2 words): AT-Q3-FU OK
+01:35:21.586 task_complete 
+01:35:53.576 task_started trigger=user
+01:35:53.590 message user (19 words): AT-Q4: write a 400-word story about a beekeeper as plain par …  AT-Q4-END
+01:36:22.232 message assistant (401 words): When the orchard changed hands, Inez was given until Sunday  …  AT-Q4-END
+01:36:22.237 task_complete 
+01:36:22.246 task_started trigger=user
+01:36:22.259 message user (6 words): AT-Q4-FU: reply with exactly AT-Q4-FU OK
+01:36:23.410 message assistant (2 words): AT-Q4-FU OK
+01:36:23.413 task_complete 
+01:37:12.441 task_started trigger=user
+01:37:12.454 message user (23 words): AT-T1: run exactly this shell command in the foreground and  … AT-T1 DONE
+01:37:13.862 message assistant (13 words): I’ll run the command in the foreground and wait for it to fi
+01:37:40.367 message assistant (2 words): AT-T1 DONE
+01:37:40.408 task_complete 
+01:37:40.419 task_started trigger=user
+01:37:40.444 message user (6 words): AT-T1-Q1: reply with exactly AT-T1-Q1 OK
+01:37:41.404 message assistant (2 words): AT-T1-Q1 OK
+01:37:41.408 task_complete 
+01:37:41.416 task_started trigger=user
+01:37:41.428 message user (6 words): AT-T1-Q2b: reply with exactly AT-T1-Q2b OK
+01:37:42.323 message assistant (2 words): AT-T1-Q2b OK
+01:37:42.327 task_complete 
+01:38:04.505 task_started trigger=user
+01:38:04.518 message user (23 words): AT-T2: run exactly this shell command in the foreground and  … AT-T2 DONE
+01:38:06.136 message assistant (13 words): I’ll run the command in the foreground and wait for it to fi
+01:38:09.048 message user (12 words): AT-T2-S: after the command finishes, also create an empty fi … T-T2-S.txt
+01:38:29.859 message assistant (2 words): AT-T2 DONE
+01:38:29.863 task_complete 
+01:41:02.194 task_started trigger=user
+01:41:02.208 message user (23 words): AT-J1: run exactly this shell command in the foreground and  … AT-J1 DONE
+01:41:03.501 message assistant (13 words): I’ll run the command in the foreground and wait for it to fi
+01:42:20.007 message assistant (2 words): AT-J1 DONE
+01:42:20.011 task_complete 
+01:42:20.019 task_started trigger=user
+01:42:20.032 message user (6 words): AT-J2: reply with exactly AT-J2 OK
+01:42:21.194 message assistant (2 words): AT-J2 OK
+01:42:21.197 task_complete 
+01:47:26.086 task_started trigger=user
+01:47:26.099 message user (11 words): AT-I1 interactive now — line one reply with exactly AT-I1 OK
+01:47:27.001 message assistant (2 words): AT-I1 OK
+01:47:27.004 task_complete 
+
+# Screen when AT-Q4-FU was sent (reply text streaming, Codex still working):
+› AT-Q4: write a 400-word story about a beekeeper as plain paragraphs, no tools, and end with the line AT-Q4
+• When
+                                                                                               ⚠ weekly limi
+
+# Screen after AT-T1-Q1 was sent during the shell command:
+• Queued follow-up inputs
+  ↳ AT-T1-Q1: reply with exactly AT-T1-Q1 OK
+    shift+← edit last queued message
